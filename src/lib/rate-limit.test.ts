@@ -58,8 +58,7 @@ describe('rate-limit', () => {
     mockCaptureApiError.mockReset()
     // Drop module cache for limiterCache between tests.
     vi.resetModules()
-    // Default: never bypass. Individual tests in the bypass describe block
-    // opt in explicitly. This guards against ambient `E2E_DISABLE_RATE_LIMIT`
+    // Never bypass here; `rate-limit.bypass.test.ts` covers the bypass. This guards against ambient `E2E_DISABLE_RATE_LIMIT`
     // in the shell (local dev) or leaked from a parent CI env.
     delete process.env.E2E_DISABLE_RATE_LIMIT
   })
@@ -234,6 +233,38 @@ describe('rate-limit', () => {
       await fresh('household-xyz', 'plan-generation')
 
       expect(mockLimit).toHaveBeenCalledWith('ratelimit:household:plan-generation', 'household-xyz')
+    })
+
+    // `getClientIp` returns raw header text, so an IPv6 zone id reaches here.
+    it('percent-encodes % and / in the identifier for both windows', async () => {
+      const { checkRateLimit: fresh } = await import('./rate-limit')
+      mockLimit.mockResolvedValue({
+        success: true,
+        limit: 20,
+        remaining: 19,
+        reset: Date.now() + 60_000,
+      })
+
+      await fresh('fe80::1%eth0/64', 'sign-in')
+
+      expect(mockLimit.mock.calls).toEqual([
+        ['ratelimit:ip:sign-in', 'fe80::1%25eth0%2F64'],
+        ['ratelimit:ip:sign-in:daily', 'fe80::1%25eth0%2F64'],
+      ])
+    })
+
+    it('keeps an already-encoded identifier distinct from its decoded form', async () => {
+      const { checkRateLimit: fresh } = await import('./rate-limit')
+      mockLimit.mockResolvedValue({
+        success: true,
+        limit: 20,
+        remaining: 19,
+        reset: Date.now() + 60_000,
+      })
+
+      await fresh('a%2Fb', 'sign-in')
+
+      expect(mockLimit).toHaveBeenCalledWith('ratelimit:ip:sign-in', 'a%252Fb')
     })
 
     it('reuses the same limiter instance across calls to the same feature', async () => {
@@ -512,115 +543,6 @@ describe('rate-limit', () => {
         const prefixes = ratelimitConstructor.mock.calls.map(([opts]) => opts.prefix)
         expect(prefixes).toEqual(['ratelimit:household:plan-generation'])
       })
-    })
-  })
-
-  describe('E2E_DISABLE_RATE_LIMIT bypass', () => {
-    const originalFlag = process.env.E2E_DISABLE_RATE_LIMIT
-    const originalEnv = process.env.NEXT_PUBLIC_APP_ENV
-
-    beforeEach(() => {
-      // Each test must load the module fresh so the module-init guard re-runs
-      // against the env it just set. vi.resetModules() in the outer beforeEach
-      // already does this; we just need to restore env between tests.
-      // Conditional delete avoids Node coercing `undefined` to the literal
-      // string "undefined" in process.env when the captured value was unset.
-      if (originalFlag === undefined) delete process.env.E2E_DISABLE_RATE_LIMIT
-      else process.env.E2E_DISABLE_RATE_LIMIT = originalFlag
-
-      if (originalEnv === undefined) delete process.env.NEXT_PUBLIC_APP_ENV
-      else process.env.NEXT_PUBLIC_APP_ENV = originalEnv
-    })
-
-    it('short-circuits to allowed=true when enabled in ci', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      process.env.NEXT_PUBLIC_APP_ENV = 'ci'
-
-      const { checkRateLimit: fresh } = await import('./rate-limit')
-
-      const result = await fresh('1.2.3.4', 'sign-up')
-
-      expect(result.allowed).toBe(true)
-      expect(mockLimit).not.toHaveBeenCalled()
-    })
-
-    it('throws at module init when enabled in production', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      process.env.NEXT_PUBLIC_APP_ENV = 'production'
-
-      await expect(import('./rate-limit')).rejects.toThrow(
-        /E2E_DISABLE_RATE_LIMIT must not be set when NEXT_PUBLIC_APP_ENV=production/,
-      )
-    })
-
-    it('throws at module init when enabled in staging', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      process.env.NEXT_PUBLIC_APP_ENV = 'staging'
-
-      await expect(import('./rate-limit')).rejects.toThrow(
-        /E2E_DISABLE_RATE_LIMIT must not be set when NEXT_PUBLIC_APP_ENV=staging/,
-      )
-    })
-
-    it('throws at module init when enabled in preview', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      process.env.NEXT_PUBLIC_APP_ENV = 'preview'
-
-      await expect(import('./rate-limit')).rejects.toThrow(
-        /E2E_DISABLE_RATE_LIMIT must not be set when NEXT_PUBLIC_APP_ENV=preview/,
-      )
-    })
-
-    it('throws at module init when enabled with NEXT_PUBLIC_APP_ENV unset', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      delete process.env.NEXT_PUBLIC_APP_ENV
-
-      await expect(import('./rate-limit')).rejects.toThrow(
-        /E2E_DISABLE_RATE_LIMIT must not be set when NEXT_PUBLIC_APP_ENV=unset/,
-      )
-    })
-
-    it('throws at module init when enabled with an unrecognised env value', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '1'
-      process.env.NEXT_PUBLIC_APP_ENV = 'typo-env'
-
-      await expect(import('./rate-limit')).rejects.toThrow(
-        /E2E_DISABLE_RATE_LIMIT must not be set when NEXT_PUBLIC_APP_ENV=typo-env/,
-      )
-    })
-
-    it('does not bypass when flag is unset', async () => {
-      delete process.env.E2E_DISABLE_RATE_LIMIT
-      process.env.NEXT_PUBLIC_APP_ENV = 'ci'
-
-      const { checkRateLimit: fresh } = await import('./rate-limit')
-      mockLimit.mockResolvedValue({
-        success: true,
-        limit: 5,
-        remaining: 4,
-        reset: Date.now() + 60_000,
-      })
-
-      await fresh('1.2.3.4', 'sign-up')
-
-      expect(mockLimit).toHaveBeenCalled()
-    })
-
-    it('does not bypass when flag is "0" or "false"', async () => {
-      process.env.E2E_DISABLE_RATE_LIMIT = '0'
-      process.env.NEXT_PUBLIC_APP_ENV = 'ci'
-
-      const { checkRateLimit: fresh } = await import('./rate-limit')
-      mockLimit.mockResolvedValue({
-        success: true,
-        limit: 5,
-        remaining: 4,
-        reset: Date.now() + 60_000,
-      })
-
-      await fresh('1.2.3.4', 'sign-up')
-
-      expect(mockLimit).toHaveBeenCalled()
     })
   })
 
