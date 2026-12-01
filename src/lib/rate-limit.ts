@@ -388,9 +388,15 @@ export async function checkRateLimit(
     return degradedResult(feature)
   }
 
+  // An `ip` identifier is raw `x-forwarded-for` text (`getClientIp`), so it can
+  // hold `/` or `%` (an IPv6 zone id: `fe80::1%eth0`). Percent-encode just those
+  // two, `%` first, so the key stays unambiguous and every id without them keeps
+  // its existing Redis key (`encodeURIComponent` would also rewrite IPv6 `:`).
+  const key = identifier.replaceAll('%', '%25').replaceAll('/', '%2F')
+
   // Primary always exists — this non-null assertion is safe because every
   // feature has a primary window by construction of RATE_LIMIT_CONFIG.
-  const primaryResponse = await limitOrFailOpen(primary!, identifier, feature)
+  const primaryResponse = await limitOrFailOpen(primary!, key, feature)
   if (primaryResponse === 'degraded') {
     return degradedResult(feature)
   }
@@ -399,7 +405,7 @@ export async function checkRateLimit(
   }
 
   if (daily) {
-    const dailyResponse = await limitOrFailOpen(daily, identifier, feature)
+    const dailyResponse = await limitOrFailOpen(daily, key, feature)
     if (dailyResponse === 'degraded') {
       return degradedResult(feature)
     }
