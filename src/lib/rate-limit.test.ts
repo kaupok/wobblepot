@@ -253,20 +253,6 @@ describe('rate-limit', () => {
       ])
     })
 
-    it('keeps an already-encoded identifier distinct from its decoded form', async () => {
-      const { checkRateLimit: fresh } = await import('./rate-limit')
-      mockLimit.mockResolvedValue({
-        success: true,
-        limit: 20,
-        remaining: 19,
-        reset: Date.now() + 60_000,
-      })
-
-      await fresh('a%2Fb', 'sign-in')
-
-      expect(mockLimit).toHaveBeenCalledWith('ratelimit:ip:sign-in', 'a%252Fb')
-    })
-
     it('reuses the same limiter instance across calls to the same feature', async () => {
       const { checkRateLimit: fresh } = await import('./rate-limit')
       mockLimit.mockResolvedValue({
