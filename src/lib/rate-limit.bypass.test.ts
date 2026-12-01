@@ -115,20 +115,15 @@ describe('E2E_DISABLE_RATE_LIMIT bypass', () => {
     expect(mockLimit).toHaveBeenCalled()
   })
 
-  it('does not bypass when flag is "0" or "false"', async () => {
-    process.env.E2E_DISABLE_RATE_LIMIT = '0'
+  it('short-circuits when the flag is "true" as well as "1"', async () => {
+    process.env.E2E_DISABLE_RATE_LIMIT = 'true'
     process.env.NEXT_PUBLIC_APP_ENV = 'ci'
 
     const { checkRateLimit: fresh } = await import('./rate-limit')
-    mockLimit.mockResolvedValue({
-      success: true,
-      limit: 5,
-      remaining: 4,
-      reset: Date.now() + 60_000,
-    })
 
-    await fresh('1.2.3.4', 'sign-up')
+    const result = await fresh('1.2.3.4', 'sign-up')
 
-    expect(mockLimit).toHaveBeenCalled()
+    expect(result.allowed).toBe(true)
+    expect(mockLimit).not.toHaveBeenCalled()
   })
 })
