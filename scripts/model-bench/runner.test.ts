@@ -103,7 +103,7 @@ describe('runBenchmark', () => {
 
     for (const call of calls) expect(call.options.abortSignal).toBeUndefined()
     // The token ceilings come from the builders (HON-796), not from the benchmark.
-    expect(calls.map((c) => c.options.maxOutputTokens).sort()).toEqual([2000, 2000, 3000, 3000])
+    expect(calls.map((c) => c.options.maxOutputTokens).sort()).toEqual([3000, 3000, 3000, 3000])
   })
 
   it('records latency, usage, reasoning tokens and cost for a successful call', async () => {

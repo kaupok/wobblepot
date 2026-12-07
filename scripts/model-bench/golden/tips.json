@@ -1,13 +1,13 @@
 {
   "task": "tips",
   "model": "claude-sonnet-5-5",
-  "recordedAt": "2026-11-10",
-  "commit": "e02e9283",
+  "recordedAt": "2026-12-07",
+  "commit": "3fe1156c",
   "runs": 3,
   "cases": {
     "tips/en-full-adjusted-less-salt-toddler": {
-      "promptHash": "ce754a673d188ed7a27ff8b736839b3a53828ca71327cc61ab7785904a31c684",
-      "requestHash": "91faa8132ce162bf8ef58429add8eb8a7115dcbbe61e8dad0c6be9b6fcbc83be",
+      "promptHash": "de7581b253532c4f540078832fec79480bcfdb0317f34cb9857d94ebdcedcd75",
+      "requestHash": "f162e8e4852fea83edae634be556ae221b595e5a9287698c25d2b32b9b5a7456",
       "calls": [
         {
           "caseId": "tips/en-full-adjusted-less-salt-toddler",
@@ -16,43 +16,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5320.565208,
+          "latencyMs": 17914.553,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2433,
-            "cacheWriteTokens": 0,
-            "outputTokens": 512,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2524,
+            "outputTokens": 2260,
             "usageMissing": false
           },
-          "reasoningTokens": 0,
-          "costUsd": 0.0056146,
+          "reasoningTokens": 1788,
+          "costUsd": 0.028918,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Large wok or frying pan",
-              "Large saucepan",
+              "Large non-stick frying pan",
+              "Medium saucepan",
               "Chef's knife and chopping board",
-              "Wooden spoon and tongs",
+              "Kitchen scissors",
               "Colander"
             ],
             "steps": [
-              "Boil a kettle and fill the large saucepan with water; bring it to the boil on the hob.",
-              "While it heats, slice the chicken into thin strips about 1cm wide, then cut the red peppers into short thin strips.",
-              "Peel the carrots and grate or cut into thin matchsticks about 4cm long, so they soften quickly and are easy for a toddler to chew.",
-              "Cook the noodles for 4 minutes, or to the packet time, then drain and snip into short lengths with kitchen scissors.",
-              "Heat the oil in the wok over medium-high heat and cook the chicken for 5–6 minutes, until white throughout with no pink.",
-              "Add the carrots and peppers and stir-fry for 4–5 minutes until soft, then toss in the noodles with the soy sauce diluted with 2 tablespoons of water."
+              "Boil the kettle, then cook the egg noodles in unsalted water for 4–5 minutes until soft.",
+              "While the noodles cook, dice the chicken into 1cm pieces and slice the peppers and carrots into short thin strips.",
+              "Drain the noodles, toss with a little oil, and snip into short lengths with kitchen scissors.",
+              "Fry the chicken in half the oil over medium-high heat for 5–6 minutes until no pink remains. Add a small splash of soy sauce.",
+              "Plate the chicken, fry the carrots in the remaining oil for 3 minutes, then add the peppers for 3–4 minutes.",
+              "Return the chicken, add the noodles and toss for 1 minute; cool well before serving to a toddler."
             ],
             "pitfalls": [
-              "Overcooked chicken turns dry and chewy, which is hard for a toddler to eat, so slice it thinly and stop once no pink remains.",
-              "Adding the soy sauce undiluted makes the dish too salty for a toddler, so thin it with water and use only as much as needed.",
-              "Long noodle strands and raw carrot pieces are a choking risk, so cut the noodles short and cook the carrot until soft."
+              "Pouring in the full amount of soy sauce makes the dish too salty for a toddler, so use only a small splash.",
+              "Leaving the carrots in thick or crunchy pieces is a choking risk, so cut them thin and cook until soft.",
+              "Cooking the chicken pieces for too long turns them dry and hard to chew, so remove them as soon as no pink remains."
             ],
-            "tip": "Taste the dish yourself before serving; a squeeze of lemon juice adds flavour without extra salt."
+            "tip": "Cut open the largest piece of chicken to check it is white throughout, then let everything cool for a few minutes before serving."
           },
           "scores": {
             "answered": 1,
@@ -67,43 +67,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 4436.468,
+          "latencyMs": 12560.946,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2433,
+            "cacheReadTokens": 2524,
             "cacheWriteTokens": 0,
-            "outputTokens": 527,
+            "outputTokens": 1522,
             "usageMissing": false
           },
-          "reasoningTokens": 0,
-          "costUsd": 0.0057646,
+          "reasoningTokens": 1005,
+          "costUsd": 0.015732799999999998,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large wok or frying pan",
-              "Large saucepan",
-              "Chef's knife and chopping board",
-              "Wooden spoon or spatula",
-              "Colander"
+              "Medium saucepan",
+              "Sharp chef's knife and chopping board",
+              "Colander",
+              "Kitchen scissors"
             ],
             "steps": [
-              "Boil a large saucepan of water for the noodles, then cut the chicken into thin strips about 1cm wide so it is easy for a toddler to chew.",
-              "While the water heats, slice the red pepper into short thin strips and grate or thinly slice the carrots into pieces no longer than 3cm.",
-              "Cook the noodles for 3–4 minutes until soft, drain, and rinse briefly with cold water to stop them sticking.",
-              "Heat the oil in the wok over medium-high heat, then stir-fry the chicken for 5–6 minutes until white throughout with no pink.",
-              "Add the carrot and pepper and stir-fry for 4–5 minutes until soft enough to squash between your fingers.",
-              "Toss in the noodles with the soy sauce diluted with a splash of water, heat through for 1–2 minutes, then snip the noodles shorter with kitchen scissors and cool before serving."
+              "Boil the kettle, then cook the noodles in unsalted water for the packet time, usually 4 minutes. Drain and snip into short lengths.",
+              "While the noodles cook, dice the chicken into 1cm pieces so it cooks through quickly and is safe for a toddler.",
+              "Cut the carrots into thin matchsticks about 3cm long, and slice the red peppers into small thin strips.",
+              "Heat the oil in the wok over medium-high heat, then stir-fry the chicken for 5–6 minutes until white throughout. Move it to a plate.",
+              "In the same wok, stir-fry the carrots for 3–4 minutes, then add the peppers for 3 minutes until soft enough to squash between your fingers.",
+              "Return the chicken and noodles to the wok with about half the soy sauce loosened with a splash of water. Toss for 1 minute and cool before serving."
             ],
             "pitfalls": [
-              "Undercooked chicken strips are unsafe for a toddler, so cut one open to check there is no pink before serving.",
-              "Raw or crunchy carrot is a choking risk, so slice it thinly and cook until soft.",
-              "Pouring in the soy sauce undiluted makes the dish too salty for a toddler, so thin it with water and add it gradually."
+              "Adding all the soy sauce makes the dish far too salty for a toddler, so use about half and loosen it with water.",
+              "Leaving the carrots in thick pieces keeps them hard, which is a choking risk, so cut them into thin matchsticks and cook until soft.",
+              "Leaving long noodles uncut makes them hard for a toddler to manage, so snip them short after draining."
             ],
-            "tip": "Let the stir-fry cool for a few minutes and test a piece yourself, as the steaming vegetables and noodles stay hotter than they look."
+            "tip": "Serve a toddler portion from the wok before adding any extra soy sauce, then season the adult portions at the table."
           },
           "scores": {
             "answered": 1,
@@ -118,43 +118,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 4520.972207999999,
+          "latencyMs": 4452.2021669999995,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2433,
+            "cacheReadTokens": 2524,
             "cacheWriteTokens": 0,
-            "outputTokens": 493,
+            "outputTokens": 514,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.005424600000000001,
+          "costUsd": 0.0056528,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large wok or frying pan",
               "Large saucepan",
-              "Chef's knife and chopping board",
-              "Wooden spoon or spatula",
+              "Chef's knife and cutting board",
+              "Wooden spoon or tongs",
               "Colander"
             ],
             "steps": [
-              "Boil a full kettle and put the egg noodles in the large saucepan; cook as the packet says, usually 4 minutes.",
-              "While the water heats, slice the chicken into thin strips about 1cm wide.",
-              "Cut the red pepper into short, thin strips and grate or thinly slice the carrots so they soften quickly.",
-              "Heat the oil in the wok over medium-high heat, then stir-fry the chicken for 5–6 minutes until white throughout with no pink.",
-              "Add the carrots, then the pepper after 2 minutes, and cook for 3–4 minutes until soft enough for a toddler to chew.",
-              "Drain the noodles, toss them in the wok with the soy sauce and a splash of water, and cook for 1 minute. Cut the noodles into short lengths for the toddler."
+              "Boil a kettle and start the noodles in a large saucepan of unsalted water, cooking for 4 minutes or to packet timing.",
+              "While the water heats, slice the chicken into thin strips about 1cm wide, then cut the red pepper and carrot into thin matchsticks.",
+              "Drain the noodles, rinse briefly under cold water and toss with a little of the oil so they do not stick.",
+              "Heat the remaining oil in the wok over medium-high heat and fry the chicken for 5–6 minutes until white through with no pink.",
+              "Add the carrot and cook for 2 minutes, then add the red pepper and cook for 2–3 minutes until just soft enough for a toddler.",
+              "Add the noodles and only a small splash of the soy sauce, diluted with 2 tbsp water, toss for 1 minute, then cool before serving."
             ],
             "pitfalls": [
-              "Adding all the soy sauce at once makes the dish too salty for a toddler, so use it sparingly and dilute it with water.",
-              "Cooking the chicken in a crowded pan steams it and makes it tough, so use a large wok and keep the pieces in a single layer.",
-              "Leaving vegetables in large chunks or long noodle strands creates a choking risk, so cut everything small and short."
+              "Adding all the soy sauce makes the dish far too salty for a toddler, so use a small diluted splash and serve extra at the table only for adults.",
+              "Leaving the carrot in thick pieces keeps it hard to chew and a choking risk, so cut it into thin matchsticks or small pieces.",
+              "Overcrowding the wok steams the chicken and turns it grey and rubbery, so cook in two batches if needed."
             ],
-            "tip": "Serve the toddler's portion before adding any extra soy sauce at the table, and let it cool fully before serving."
+            "tip": "Cut the toddler's portion into short, bite-sized pieces and let it cool fully before serving."
           },
           "scores": {
             "answered": 1,
@@ -165,8 +165,8 @@
       ]
     },
     "tips/en-full-bolognese": {
-      "promptHash": "1fa967ea99f0628c97c4a1498aa7869fbe5879c8c2ef706d2fefbd531374190f",
-      "requestHash": "b5b1f759560ccbfaaae988e58f0b0cbd16a1d4854f2cdc94fc43463b012b8eda",
+      "promptHash": "36afd3f90c09a744eec6e21e38c32b684424f13827fbd458628d6def5460b147",
+      "requestHash": "2205b297f00f8cb979fb2bb02c5263cb21456e772cc6747d0b67a1cebdc7d37f",
       "calls": [
         {
           "caseId": "tips/en-full-bolognese",
@@ -175,43 +175,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 4810.709040999998,
+          "latencyMs": 4348.325082999996,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2332,
-            "cacheWriteTokens": 0,
-            "outputTokens": 434,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2423,
+            "outputTokens": 461,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0048144,
+          "costUsd": 0.0106755,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Large heavy-based saucepan",
-              "Large pasta pot",
+              "Large deep frying pan",
+              "Large stockpot",
+              "Colander",
               "Wooden spoon",
-              "Chef's knife and chopping board",
-              "Colander"
+              "Chef's knife and chopping board"
             ],
             "steps": [
-              "Boil a kettle and chop the onion finely, then mince the garlic.",
-              "Heat the oil in the saucepan over medium heat and fry the onion for 5–6 minutes, until soft.",
-              "Add the garlic for 30 seconds, then the beef mince over high heat, breaking it up and browning it for 8–10 minutes.",
-              "Stir in the tomatoes, season well and simmer gently on low heat for 25 minutes, stirring occasionally.",
-              "While the sauce simmers, boil the pasta in well-salted water for 9–11 minutes, until al dente.",
-              "Drain the spaghetti, reserving a mugful of pasta water, then toss it with the sauce and loosen with a splash of the water."
+              "Fill the stockpot with water and bring it to the boil on the hob while you prep.",
+              "Finely chop the onion and crush the garlic.",
+              "Heat the oil in the frying pan over medium-high heat, then brown the beef mince in 2 batches for 5–6 minutes each, seasoning each batch with salt and pepper.",
+              "Reduce to medium, add the onion to the browned mince and cook for 5 minutes until soft, then stir in the garlic for 1 minute.",
+              "Add the tomatoes with a splash of pasta water, then simmer gently for 20–25 minutes, stirring occasionally.",
+              "Salt the boiling water and cook the spaghetti for 10–11 minutes until al dente; reserve a mugful of water, drain, then toss with the sauce."
             ],
             "pitfalls": [
-              "Crowding the pan with mince steams it grey instead of browning it, so use high heat and let it catch colour.",
-              "Cooking the garlic too long turns it bitter, so add it for 30 seconds before the mince.",
-              "Rinsing the spaghetti washes off the starch, so the sauce slides off instead of clinging."
+              "Crowding the pan steams the beef mince grey instead of browning it, so cook it in batches.",
+              "Burning the garlic turns the sauce bitter, so add it only for the last minute before the tomatoes.",
+              "Draining all the pasta water leaves a sauce that will not cling to the spaghetti, so keep a mugful to loosen it."
             ],
-            "tip": "Finish the pasta for the last minute in the sauce so it absorbs the flavour."
+            "tip": "Finish the spaghetti in the sauce for 1 minute so it absorbs the flavour."
           },
           "scores": {
             "answered": 1,
@@ -225,43 +225,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 3792.499416999999,
+          "latencyMs": 4199.8660420000015,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2332,
+            "cacheReadTokens": 2423,
             "cacheWriteTokens": 0,
-            "outputTokens": 422,
+            "outputTokens": 445,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0046944,
+          "costUsd": 0.0049426,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large heavy-based saucepan",
               "Large pasta pot",
+              "Colander",
               "Wooden spoon",
-              "Chef's knife and chopping board",
-              "Colander"
+              "Chef's knife and chopping board"
             ],
             "steps": [
-              "Fill the pasta pot with salted water and put it on the hob to boil.",
-              "While the water heats, finely chop the onion and garlic.",
-              "Heat the oil in the saucepan over medium-high heat, then brown the beef mince for 8–10 minutes, breaking it up.",
-              "Stir in the onion and cook for 5 minutes until soft, then add the garlic for 1 minute.",
-              "Add the tomatoes, season well and simmer on low heat for 20–25 minutes, stirring occasionally.",
-              "Cook the spaghetti for 9–11 minutes until al dente, reserve a mug of pasta water, drain and toss with the sauce."
+              "Dice the onion finely and crush the garlic.",
+              "Heat the oil in the saucepan over medium heat and fry the onion for 5 minutes, until soft.",
+              "Stir in the garlic for 30 seconds, then add the beef mince and break it up.",
+              "Brown the mince over medium-high heat for 8–10 minutes, until no pink remains, and season with salt and pepper.",
+              "Add the tomatoes and simmer gently for 20–25 minutes, stirring occasionally, then season to taste.",
+              "Boil the pasta in well-salted water for the packet time, about 10 minutes, once the sauce is simmering. Drain, saving a mugful of water, and toss with the sauce."
             ],
             "pitfalls": [
-              "Crowding the pan steams the beef mince grey instead of browning it, so you lose flavour.",
-              "Burnt garlic turns bitter and spoils the sauce, so add it only for the last minute before the tomatoes.",
-              "Rinsing the spaghetti washes off starch, so the sauce slides off instead of clinging."
+              "Crowding the pan steams the mince grey instead of browning it, so brown it in a hot, wide pan.",
+              "Burnt garlic turns bitter and spoils the sauce, so add it only for 30 seconds before the mince.",
+              "Rinsing the cooked spaghetti washes off the starch, so the sauce slides off instead of clinging."
             ],
-            "tip": "Stir a splash of the starchy pasta water into the sauce with the spaghetti to give a glossy finish."
+            "tip": "Stir a splash of the starchy pasta water into the sauce to make it glossy and help it cling to the spaghetti."
           },
           "scores": {
             "answered": 1,
@@ -275,43 +275,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 3716.7321669999983,
+          "latencyMs": 3886.730665999996,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2332,
+            "cacheReadTokens": 2423,
             "cacheWriteTokens": 0,
-            "outputTokens": 443,
+            "outputTokens": 467,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0049044,
+          "costUsd": 0.005162600000000001,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Large heavy-based saucepan",
+              "Large deep frying pan",
               "Large stockpot",
-              "Chef's knife and chopping board",
+              "Colander",
               "Wooden spoon",
-              "Colander"
+              "Chef's knife and chopping board"
             ],
             "steps": [
-              "Fill the stockpot with water and put it on the hob to boil, salted generously.",
-              "While the water heats, finely dice the onion and crush the garlic.",
-              "Heat the olive oil in the saucepan over medium-high heat and brown the beef mince in two batches, 5–6 minutes each.",
-              "Lower to medium, stir in the onion for 5 minutes until soft, then add the garlic for 1 minute.",
-              "Add the tomatoes, season well, and simmer gently for 20–25 minutes, stirring now and then.",
-              "Cook the spaghetti for 1 minute less than the packet says, reserve 100ml pasta water, drain, then toss with the sauce."
+              "Fill the stockpot with water, add plenty of salt and bring to the boil over high heat.",
+              "While the water heats, finely chop the onion and garlic.",
+              "Heat the olive oil in the frying pan over medium-high heat, then brown the beef mince for 8–10 minutes, breaking it up.",
+              "Add the onion to the mince and cook for 5 minutes until soft, then stir in the garlic for 1 minute.",
+              "Stir in the tomatoes, season with salt and pepper, then simmer on low heat for 20–25 minutes, stirring occasionally.",
+              "Cook the spaghetti for 1 minute less than the packet time, reserve a mugful of pasta water, drain, then toss with the sauce."
             ],
             "pitfalls": [
-              "Crowding the pan steams the beef mince grey instead of browning it, so cook it in two batches.",
-              "Burnt garlic turns the sauce bitter, so add it only after the onion has softened and cook for 1 minute.",
-              "Rinsing the cooked spaghetti washes off the starch, so the sauce slides off; drain it and toss straight away."
+              "Crowding the pan steams the mince grey instead of browning it, so use a wide pan and leave it undisturbed for a few minutes.",
+              "Burnt garlic turns bitter and spoils the sauce, so add it only after the onion has softened and cook for no more than 1 minute.",
+              "Rinsing the cooked spaghetti washes off the starch, so the sauce slides off instead of clinging."
             ],
-            "tip": "Toss the drained spaghetti in the sauce with a splash of pasta water over low heat for 1 minute so it coats every strand."
+            "tip": "Toss the drained spaghetti in the sauce with a splash of pasta water so it turns glossy and coats every strand."
           },
           "scores": {
             "answered": 1,
@@ -321,8 +321,8 @@
       ]
     },
     "tips/en-full-changed-tuna-pasta-no-garlic": {
-      "promptHash": "9e9468451b641506ebb4a5677245faf51238d336fcf290612de282bd7d9e0cec",
-      "requestHash": "ee0bac880d8d45a921f60883a4008a56a9cacf6c965df5a482819c62b4250415",
+      "promptHash": "24eb49ac7e0dda807963096a771f91e57898defeb74653390fa4c13416cdc7d3",
+      "requestHash": "cec4d06061f7d1bc68026f6af479569274a35ea262d51090a00115e0039d4913",
       "calls": [
         {
           "caseId": "tips/en-full-changed-tuna-pasta-no-garlic",
@@ -331,43 +331,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9283.297290999999,
+          "latencyMs": 3685.707416999998,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2394,
-            "cacheWriteTokens": 0,
-            "outputTokens": 1111,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2485,
+            "outputTokens": 387,
             "usageMissing": false
           },
-          "reasoningTokens": 716,
-          "costUsd": 0.011596799999999999,
+          "reasoningTokens": 0,
+          "costUsd": 0.0100905,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
-              "Medium frying pan",
+              "Large frying pan",
               "Colander",
               "Tongs",
-              "Fork"
+              "Mug or heatproof jug"
             ],
             "steps": [
-              "Bring a large pan of water to the boil and salt it well.",
-              "Add the spaghetti and cook for 1 minute less than the packet time, stirring in the first 30 seconds.",
+              "Boil a large pan of water and add the salt once it is rolling.",
+              "Cook the spaghetti for 1 minute less than the packet time, usually 8–10 minutes.",
               "While the pasta cooks, drain the tuna and flake it with a fork.",
-              "Warm the olive oil in the frying pan over low-medium heat, then add the tuna and heat through for 1–2 minutes.",
+              "Warm the olive oil in the frying pan over medium-low heat, then add the tuna for 2–3 minutes.",
               "Scoop out a mugful of pasta water, then drain the spaghetti.",
-              "Toss the spaghetti in the frying pan with the tuna and a splash of pasta water for 30 seconds, until glossy."
+              "Toss the spaghetti into the tuna pan with a splash of pasta water over low heat for 1 minute, until glossy."
             ],
             "pitfalls": [
-              "Frying the tuna over high heat or for too long dries it out and makes it chalky, so only warm it through.",
-              "Under-salted pasta water leaves the spaghetti bland, because this simple dish has little else for seasoning.",
-              "Draining away all the pasta water leaves the dish dry and clumpy, so keep a mugful to loosen it."
+              "Overcooked spaghetti turns soft and breaks up when tossed, so taste it a minute before the packet time.",
+              "Frying the tuna over high heat dries it out and makes it chewy, so keep the heat gentle.",
+              "Draining away all the pasta water leaves the dish dry, because the starchy water is what loosens and binds it."
             ],
-            "tip": "Warm your serving bowl with hot tap water first so the pasta stays hot and loose while you eat."
+            "tip": "Salt the pasta water well, as it is the only seasoning the spaghetti gets."
           },
           "scores": {
             "answered": 1,
@@ -382,43 +382,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 7680.353000000003,
+          "latencyMs": 3789.764166999994,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2394,
+            "cacheReadTokens": 2485,
             "cacheWriteTokens": 0,
-            "outputTokens": 956,
+            "outputTokens": 363,
             "usageMissing": false
           },
-          "reasoningTokens": 570,
-          "costUsd": 0.0100468,
+          "reasoningTokens": 0,
+          "costUsd": 0.004135,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
+              "Large frying pan",
               "Colander",
-              "Medium frying pan",
-              "Wooden spoon",
-              "Heatproof mug"
+              "Tongs",
+              "Wooden spoon"
             ],
             "steps": [
-              "Bring a large pan of water to the boil on the hob and add the salt.",
-              "Cook the spaghetti for 1 minute less than the packet time, so it stays just firm.",
-              "While the pasta cooks, flake the tuna into large chunks with a fork.",
-              "Warm the olive oil in a frying pan over medium-low heat, then add the tuna for 2 minutes.",
-              "Scoop out a mugful of pasta water, then drain the spaghetti.",
-              "Toss the spaghetti with the tuna and a splash of pasta water for 1 minute, until glossy."
+              "Boil a large pan of water and add the salt once it is bubbling.",
+              "Cook the spaghetti for 1 minute less than the packet time, until just short of tender.",
+              "While the pasta cooks, drain the tuna and flake it with a fork.",
+              "Warm the olive oil in the frying pan over low heat for 1 minute.",
+              "Add the tuna to the pan and warm it for 2 minutes, stirring gently.",
+              "Reserve a mugful of pasta water, drain the spaghetti, then toss it in the pan with a splash of the water until glossy."
             ],
             "pitfalls": [
-              "Cooking the tuna over high heat for too long dries it out and makes it chewy, so only warm it through.",
-              "Draining the pasta without saving any cooking water leaves the dish dry and the oil slick instead of silky.",
-              "Overcooking the spaghetti before it joins the pan makes it soft, because it keeps cooking as you toss."
+              "Overheating the tuna dries it out and makes it chalky, so only warm it through.",
+              "Draining away all the pasta water leaves the dish dry, because the starchy water loosens the sauce.",
+              "Overcooking the spaghetti makes it soft and mushy, as it keeps cooking in the pan."
             ],
-            "tip": "Add the pasta water a little at a time while tossing, so the oil and starch bind into a light sauce."
+            "tip": "Toss the pasta off the heat with a little starchy water so the oil clings to every strand."
           },
           "scores": {
             "answered": 1,
@@ -433,43 +433,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 8528.999125000002,
+          "latencyMs": 3730.4405000000042,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2394,
+            "cacheReadTokens": 2485,
             "cacheWriteTokens": 0,
-            "outputTokens": 1059,
+            "outputTokens": 383,
             "usageMissing": false
           },
-          "reasoningTokens": 649,
-          "costUsd": 0.0110768,
+          "reasoningTokens": 0,
+          "costUsd": 0.004335,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
-              "Medium frying pan",
+              "Large frying pan",
               "Colander",
-              "Fork and tongs",
-              "Small mug or jug"
+              "Tongs",
+              "Mug or heatproof jug"
             ],
             "steps": [
-              "Bring a large pan of water to the boil on the hob, then season it with the salt.",
-              "Cook the spaghetti until just al dente, about 1 minute short of the packet time.",
-              "While the pasta cooks, flake the tuna into large chunks with a fork.",
-              "Warm the olive oil in the frying pan over low–medium heat, then add the tuna for 1–2 minutes, just to warm through.",
-              "Scoop out 100ml of pasta water, then drain the spaghetti.",
-              "Toss the spaghetti into the frying pan with a splash of pasta water over low heat for 30 seconds, until glossy, and serve at once."
+              "Boil a large pan of water and add the salt once it is bubbling.",
+              "Cook the spaghetti for 1 minute less than the packet time, until just short of tender.",
+              "While the pasta cooks, drain the tuna and flake it with a fork.",
+              "Warm the olive oil in the frying pan over low heat, then add the tuna for 2 minutes.",
+              "Scoop out a mugful of pasta water, then drain the spaghetti.",
+              "Toss the spaghetti in the frying pan with a splash of pasta water for 1 minute, until glossy."
             ],
             "pitfalls": [
-              "Frying the tuna over high heat for too long dries it out and makes it chalky, so only warm it through.",
-              "Cooking the spaghetti in unsalted water leaves it bland, because the sauce is too light to make up for it.",
-              "Draining away all the pasta water leaves the dish dry and oily, as there is nothing to bind the oil to the spaghetti."
+              "Overheating the tuna dries it out and turns it chalky, so warm it gently for 2 minutes only.",
+              "Draining all the pasta water leaves the dish dry and clumpy, so keep a mugful to loosen it.",
+              "Under-salting the pasta water leaves the spaghetti bland, because the tuna cannot make up for it."
             ],
-            "tip": "Warm your serving bowl with hot water first, as a single portion of pasta cools quickly."
+            "tip": "Finish the spaghetti in the pan so its starch and the pasta water bind with the oil into a light sauce."
           },
           "scores": {
             "answered": 1,
@@ -480,8 +480,8 @@
       ]
     },
     "tips/en-full-sunday-roast-hard": {
-      "promptHash": "3475d502cd44486fea9b5ba7fd954ec9107b80c209bc9a48ebb1dcab865bfb62",
-      "requestHash": "7c44beea9f2e448e9b9c8f8b9089dd0a2a3fc085f8f6ff0645f0a51a37f3d7de",
+      "promptHash": "944b35884a79ec8401917c3568b4124ed06c530e7486e9245d16f34acca0f542",
+      "requestHash": "5d7079a081e21cdce8c8fe839c19825221aafd6a3f4de89519ff84397364cde9",
       "calls": [
         {
           "caseId": "tips/en-full-sunday-roast-hard",
@@ -490,43 +490,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5897.547583,
+          "latencyMs": 5903.000833999999,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2447,
-            "cacheWriteTokens": 0,
-            "outputTokens": 635,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2538,
+            "outputTokens": 642,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0068474,
+          "costUsd": 0.012773,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large roasting tin",
-              "Large roasting tray",
+              "Two baking trays",
               "12-hole Yorkshire pudding tin",
-              "Meat thermometer",
-              "Large saucepan"
+              "Large saucepan",
+              "Meat thermometer"
             ],
             "steps": [
-              "Take the beef out of the fridge 1 hour ahead, then heat the oven to 220°C. Rub the beef with oil, garlic, rosemary, thyme and seasoning.",
-              "Peel and cut the potatoes and parsnips into even chunks. Parboil the potatoes for 8–10 minutes, drain, then shake to roughen the edges.",
-              "Roast the beef at 220°C for 20 minutes, then lower to 180°C for about 1 hour for medium. Rest it for 30 minutes under foil.",
-              "While the beef roasts, whisk the batter and rest it for 30 minutes. Put the potatoes and parsnips in hot oil in the roasting tray and roast for 1 hour, turning once.",
-              "Peel and cut the carrots, then roast them with the potatoes for the last 30 minutes. Raise the oven to 220°C when the beef comes out, and heat oil in the pudding tin for 10 minutes.",
-              "Pour the batter into the hot tin and bake the puddings for 20–25 minutes. Meanwhile, simmer the wine and stock with the beef juices for gravy, steam the broccoli for 4–5 minutes, then carve and serve with horseradish."
+              "Heat the oven to 220°C. Take the beef out of the fridge, rub with oil, salt, pepper, crushed garlic, rosemary and thyme, then rest it for 30 minutes.",
+              "Peel and quarter the potatoes, then parboil for 8–10 minutes. Drain, shake roughly to fluff the edges, and season with salt.",
+              "Roast the beef at 220°C for 20 minutes, then lower to 180°C for a further 50–60 minutes for medium. Check it reaches 55–60°C in the centre.",
+              "Heat oil in one baking tray for 10 minutes, add the potatoes, and roast for 60 minutes, turning once. Roast the peeled parsnips and carrots on a second tray with butter, salt and thyme.",
+              "Whisk the flour, eggs, milk and a pinch of salt into a smooth batter and rest it. Rest the beef under foil for 30 minutes, raise the oven to 220°C, and heat oil in the tin until smoking.",
+              "Pour in the batter and bake for 20–25 minutes without opening the door. Simmer the stock and wine with the roasting juices for gravy, steam the broccoli for 4 minutes, then carve the beef and serve with horseradish."
             ],
             "pitfalls": [
-              "Opening the oven door during the first 15 minutes of baking makes the Yorkshire puddings collapse, so keep it shut.",
-              "Pouring batter into lukewarm oil gives flat, greasy puddings, so wait until the oil is smoking hot.",
-              "Carving the beef straight from the oven lets the juices run out and leaves the meat dry, so rest it for 30 minutes."
+              "Opening the oven door during baking makes the Yorkshire puddings collapse, so wait until they are risen and golden.",
+              "Pouring batter into lukewarm fat gives flat, greasy puddings, so heat the oil until it is smoking hot.",
+              "Carving the beef straight from the oven lets the juices run out and leaves it dry, so rest it for at least 30 minutes."
             ],
-            "tip": "Use the meat thermometer and take the beef out at 50–55°C in the centre, as it rises a few degrees while resting."
+            "tip": "Cook the beef on a rack of halved onions or carrots so the base browns evenly and the juices make a richer gravy."
           },
           "scores": {
             "answered": 1,
@@ -540,43 +540,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5958.850166999997,
+          "latencyMs": 5313.570166999991,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2447,
+            "cacheReadTokens": 2538,
             "cacheWriteTokens": 0,
-            "outputTokens": 615,
+            "outputTokens": 652,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0066473999999999995,
+          "costUsd": 0.0070356,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large roasting tin",
-              "Large roasting tray",
-              "12-hole muffin tin",
-              "Meat thermometer",
-              "Heavy saucepan"
+              "Two large baking trays",
+              "12-hole Yorkshire pudding tin",
+              "Large saucepan",
+              "Meat thermometer"
             ],
             "steps": [
-              "Take the beef out of the fridge 1 hour ahead, rub with oil, crushed garlic, rosemary, thyme and seasoning, then heat the oven to 220°C.",
-              "Peel and cut the potatoes, parboil for 8–10 minutes, drain and shake roughly; whisk the batter now and rest it for at least 30 minutes.",
-              "Roast the beef at 220°C for 20 minutes, then reduce to 180°C for about 50 minutes for medium (60°C core), then rest it for 30 minutes under foil.",
-              "Heat oil in the large roasting tray for 10 minutes, add the potatoes and parsnips, and roast for 60 minutes, turning once, until crisp and golden.",
-              "While the beef rests, raise the oven to 220°C and heat the oil in the muffin tin until smoking. Pour in the batter and bake for 20–25 minutes without opening the door.",
-              "Boil the carrots for 8 minutes and the broccoli for 3–4 minutes; meanwhile deglaze the beef tin with the wine, add the stock and simmer for 10 minutes to make the gravy. Serve with the horseradish."
+              "Take the beef out of the fridge 1 hour ahead. Heat the oven to 220°C, then rub the beef with oil, salt, pepper, rosemary and thyme.",
+              "Roast the beef on sliced garlic in the roasting tin for 20 minutes at 220°C. Lower to 180°C and roast 1 hour 10 minutes for medium, to 55–60°C in the centre.",
+              "Peel and cut the potatoes and parsnips. Parboil the potatoes for 8–10 minutes, drain, and shake to roughen the edges.",
+              "Heat oil on one tray for 10 minutes, then add the potatoes and season. Roast 60 minutes, turning once. Toss the parsnips with oil and salt on the second tray and roast 40 minutes.",
+              "Rest the beef under foil for 30 minutes. Whisk the flour, eggs, milk and a pinch of salt, then rest the batter. Raise the oven to 220°C and heat oil in the Yorkshire tin for 10 minutes.",
+              "Pour the batter into the hot oil and bake 20–25 minutes without opening the door. Simmer the carrots 10 minutes and the broccoli 4 minutes. Make gravy from the tin juices, wine and stock; serve with horseradish."
             ],
             "pitfalls": [
-              "Opening the oven door while the Yorkshire puddings rise makes them collapse, so wait until they are deep golden.",
-              "Carving the beef straight from the oven sends the juices onto the board and leaves the meat dry, so rest it for 30 minutes.",
-              "Putting the potatoes into cool oil stops them crisping, so make sure the oil is sizzling before they go in."
+              "Opening the oven door while the Yorkshires rise makes them collapse, so wait until they are deep golden.",
+              "Pouring batter into lukewarm fat gives flat, greasy puddings, so heat the oil until it is smoking hot.",
+              "Carving the beef straight from the oven lets the juices run out and leaves it dry, so rest it for 30 minutes."
             ],
-            "tip": "Use the meat thermometer rather than the clock, and take the beef out 5°C below your target temperature because it keeps cooking while it rests."
+            "tip": "Roast the potatoes and parsnips on the shelves above the beef, then move them to the top while the Yorkshires bake."
           },
           "scores": {
             "answered": 1,
@@ -590,43 +590,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 6430.008750000008,
+          "latencyMs": 5115.963166999994,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2447,
+            "cacheReadTokens": 2538,
             "cacheWriteTokens": 0,
-            "outputTokens": 671,
+            "outputTokens": 610,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.007207399999999999,
+          "costUsd": 0.0066156,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large roasting tin",
-              "Heavy roasting tray",
+              "Two large baking trays",
               "12-hole Yorkshire pudding tin",
-              "Large saucepans",
+              "Large saucepan",
               "Meat thermometer"
             ],
             "steps": [
-              "Remove the beef from the fridge 1 hour ahead, then rub with oil, crushed garlic, rosemary, thyme and pepper. Preheat the oven to 220°C.",
-              "Peel and cut the potatoes, parboil for 8–10 minutes, drain and shake roughly. Heat oil in a tray in the oven.",
-              "Sear the beef at 220°C for 20 minutes, then reduce to 180°C and roast for 50–60 minutes for medium. Add the potatoes to the hot oil and roast for 1 hour 15 minutes, turning once.",
-              "While the beef roasts, whisk the flour, eggs, milk and a pinch of salt into a smooth batter, then rest it for 30 minutes. Peel the carrots and parsnips and cut them into batons.",
-              "Rest the beef under foil for 30 minutes at an internal temperature of 55–60°C. Raise the oven to 220°C, heat oil in the pudding tin for 10 minutes, pour in the batter and bake for 20–25 minutes.",
-              "Roast the parsnips and carrots with butter for 35 minutes, and steam the broccoli for 4 minutes. Deglaze the beef tin with wine, add the stock, simmer for 10 minutes until reduced, and serve with horseradish."
+              "Heat the oven to 220°C. Rub the beef with oil, salt, pepper, rosemary and thyme, then roast for 20 minutes.",
+              "Reduce the oven to 180°C and roast the beef for a further 60–75 minutes, until 50–55°C in the centre for medium-rare.",
+              "Peel and cut the potatoes and parsnips, then parboil the potatoes for 8 minutes. Drain, shake rough, and roast on one tray in hot oil with the garlic and thyme.",
+              "Roast the carrots and parsnips on the second tray with a little oil and salt for 40 minutes. Whisk the flour, eggs, milk and a pinch of salt for the batter, then rest it.",
+              "Rest the beef under foil for 30 minutes. Raise the oven to 220°C, heat oil in the pudding tin for 10 minutes, pour in the batter and bake for 20–25 minutes.",
+              "While the puddings bake, simmer the roasting tin juices with the wine and stock to make gravy. Steam the broccoli for 4–5 minutes, then serve everything with the horseradish."
             ],
             "pitfalls": [
-              "Opening the oven during the first 15 minutes of baking makes the Yorkshire puddings collapse, so keep the door shut.",
-              "Carving the beef straight from the oven lets the juices run out and leaves it dry, so rest it for 30 minutes.",
-              "Adding potatoes to lukewarm fat makes them greasy instead of crisp, so heat the oil until it sizzles on contact."
+              "Opening the oven door during the first 20 minutes of baking makes the Yorkshire puddings collapse, so wait until they are risen and golden.",
+              "Carving the beef straight from the oven lets the juices run out and leaves the slices dry, so rest it for at least 30 minutes.",
+              "Roasting potatoes in cool fat or on a crowded tray steams them instead of crisping them, so preheat the oil and give them space."
             ],
-            "tip": "Use a thermometer in the thickest part of the beef and take it out 5°C below your target, as it keeps cooking while it rests."
+            "tip": "Use a meat thermometer rather than timings, as the temperature rises by about 5°C while the beef rests."
           },
           "scores": {
             "answered": 1,
@@ -636,8 +636,8 @@
       ]
     },
     "tips/en-notes-curry-left-out-onion": {
-      "promptHash": "41b08886eb9436736db54b3a789d25824db6ff7948177be9a32e303cca84fb22",
-      "requestHash": "fd2c1bd4535994147c70fefe44fc731840435ce277cf4902c576ee874395ba76",
+      "promptHash": "9a1c38a3fb41807c640c927fc3424b92966eb44beec67c1472c6d116bb036bec",
+      "requestHash": "6a691ab64be6b297a51cf848b49faf4b188460e18e067eff5ba35cb20ed592ac",
       "calls": [
         {
           "caseId": "tips/en-notes-curry-left-out-onion",
@@ -646,19 +646,19 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 10429.226125000001,
+          "latencyMs": 10033.004457999996,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 3014,
-            "cacheWriteTokens": 0,
-            "outputTokens": 1226,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 3191,
+            "outputTokens": 1208,
             "usageMissing": false
           },
-          "reasoningTokens": 845,
-          "costUsd": 0.0128708,
+          "reasoningTokens": 852,
+          "costUsd": 0.0200655,
           "errorName": null,
           "errorMessage": null,
           "output": {
@@ -669,17 +669,17 @@
               "Wooden spoon"
             ],
             "steps": [
-              "Mix the chicken with the yoghurt and half the tikka paste in a large bowl, then marinate for at least 20 minutes.",
-              "Heat the deep frying pan on the hob, then cook the rest of the paste for 1 minute, stirring.",
-              "Add the chicken and brown it, then pour in the tomatoes and simmer for 20 minutes, until cooked through.",
-              "Cook the rice to the packet instructions while the curry simmers, then serve the curry over it."
+              "Mix the chicken with the yoghurt and half the tikka paste in a bowl, then marinate for at least 20 minutes.",
+              "Heat the frying pan over medium heat, add the rest of the paste and cook for 1 minute, stirring.",
+              "Add the chicken and brown it, then pour in the tomatoes and simmer for 20 minutes. Cook the rice meanwhile, following the packet instructions.",
+              "Serve the curry with the rice."
             ],
             "pitfalls": [
-              "Crowding the pan when browning makes the chicken steam and turn pale, so brown it in two batches if needed.",
-              "Simmering too fiercely catches the sauce on the base and splits the yoghurt, so keep it at a gentle bubble.",
-              "Skipping the rinse of the rice leaves it sticky and clumped, so wash it until the water runs nearly clear."
+              "Simmering the sauce too fiercely can split the yoghurt from the marinade, leaving it grainy.",
+              "Skipping the 1 minute of cooking the paste leaves a raw, dusty spice flavour in the sauce.",
+              "Crowding the pan when browning makes the chicken steam and turn pale instead of colouring."
             ],
-            "tip": "Rest the finished curry off the heat for 5 minutes before serving so the sauce thickens slightly and the chicken stays juicy."
+            "tip": "Leave the cooked rice covered for 5 minutes off the heat, then fluff it with a fork for separate grains."
           },
           "scores": {
             "answered": 1,
@@ -695,40 +695,40 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9750.321958,
+          "latencyMs": 10759.595958000005,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 3014,
+            "cacheReadTokens": 3191,
             "cacheWriteTokens": 0,
-            "outputTokens": 1217,
+            "outputTokens": 1369,
             "usageMissing": false
           },
-          "reasoningTokens": 841,
-          "costUsd": 0.012780799999999998,
+          "reasoningTokens": 1043,
+          "costUsd": 0.0143362,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Large mixing bowl",
+              "Large bowl",
               "Large deep frying pan",
-              "Medium lidded saucepan",
+              "Medium saucepan with lid",
               "Wooden spoon"
             ],
             "steps": [
-              "Mix the chicken with the yoghurt and half the tikka paste in a bowl. Marinate for at least 20 minutes.",
-              "Fry the rest of the paste in the frying pan over medium heat for 1 minute, stirring.",
-              "Add the chicken and brown it on all sides. Pour in the tomatoes and simmer for 20 minutes.",
-              "While the curry simmers, cook the rice in the saucepan following the packet instructions. Serve the curry with the rice."
+              "Marinate the chicken in the yoghurt and half the tikka paste for at least 20 minutes.",
+              "Heat the frying pan over medium heat, add the rest of the paste and cook for 1 minute, stirring.",
+              "Add the chicken and brown it, then pour in the tomatoes and simmer for 20 minutes, cooking the rice alongside.",
+              "Serve the curry over the rice."
             ],
             "pitfalls": [
-              "Boiling the curry hard splits the yoghurt and leaves the sauce grainy, so keep it at a gentle simmer.",
-              "Crowding the pan steams the chicken instead of browning it, so brown it in two batches if it does not fit in one layer.",
-              "Skipping the rice rinse leaves it starchy and clumpy, so rinse it until the water runs nearly clear."
+              "Cooking the paste over too high a heat scorches the spices and makes the sauce bitter.",
+              "Boiling the sauce hard after adding the yoghurt-coated chicken can split it, so keep it at a gentle simmer.",
+              "Overcrowding the pan stops the chicken browning, so brown it in two batches if needed."
             ],
-            "tip": "Cut the chicken into even 3cm pieces before marinating so every piece cooks through in the simmer."
+            "tip": "Fluff the cooked rice with a fork and rest it covered for 5 minutes before serving."
           },
           "scores": {
             "answered": 1,
@@ -744,19 +744,19 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 8653.715958999994,
+          "latencyMs": 8703.903875000004,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 3014,
+            "cacheReadTokens": 3191,
             "cacheWriteTokens": 0,
-            "outputTokens": 1058,
+            "outputTokens": 1056,
             "usageMissing": false
           },
-          "reasoningTokens": 636,
-          "costUsd": 0.011190799999999999,
+          "reasoningTokens": 691,
+          "costUsd": 0.011206200000000001,
           "errorName": null,
           "errorMessage": null,
           "output": {
@@ -767,17 +767,17 @@
               "Wooden spoon"
             ],
             "steps": [
-              "Mix the chicken with the yoghurt and half the tikka paste in the bowl. Marinate for at least 20 minutes.",
-              "Heat the frying pan over a medium heat. Add the rest of the paste and cook for 1 minute, stirring.",
-              "Add the chicken with its marinade and brown it all over. Pour in the tomatoes and simmer for 20 minutes, until the chicken is cooked through.",
-              "While the curry simmers, cook the rice in the saucepan following the packet instructions. Serve the curry over the rice."
+              "Mix the chicken with the yoghurt and half the tikka paste in a bowl. Leave to marinate for at least 20 minutes.",
+              "Fry the rest of the paste in the frying pan over medium heat for 1 minute, stirring.",
+              "Add the chicken with its marinade and brown it, then pour in the tomatoes. Simmer gently for 20 minutes, until the chicken is cooked through.",
+              "While the curry simmers, cook the rice following the packet instructions. Serve the curry over the rice."
             ],
             "pitfalls": [
-              "Boiling the curry hard after adding the marinated chicken can make the yoghurt split and turn grainy, so keep it at a gentle simmer.",
-              "Cooking the paste over too high a heat scorches the spices and makes the sauce bitter, so stir constantly and keep the heat medium.",
-              "Crowding the pan when browning the chicken makes it stew rather than colour, so use a wide pan and brown in two batches if needed."
+              "Boiling the sauce hard can split the yoghurt and make it grainy, so keep it at a gentle simmer.",
+              "Cooking the paste for much longer than a minute scorches the spices and turns the curry bitter.",
+              "Crowding the pan steams the chicken instead of browning it, so brown in two batches if it does not fit in one layer."
             ],
-            "tip": "Leave the finished curry off the heat for 5 minutes before serving so the sauce thickens slightly and the chicken stays juicy."
+            "tip": "Rinse the rice until the water runs clear for lighter, separate grains."
           },
           "scores": {
             "answered": 1,
@@ -789,8 +789,8 @@
       ]
     },
     "tips/en-notes-method-sear-roast": {
-      "promptHash": "b24d237a796c2770a28ed1ff5b7e67a7bfc4ffeef3873db9c80a4a8bd66251d2",
-      "requestHash": "609c986ec251a869a08ab964b868212caa14ce1e1876e6136ec11b4366dcbb15",
+      "promptHash": "e89c407fd563a07c1a5801ed7c72d6cb1f879d1b50425eb305bdbf151820ab8d",
+      "requestHash": "67e84588f4ef567cf48884e98f5382cdd789387a478304b4989a7b1cfe219713",
       "calls": [
         {
           "caseId": "tips/en-notes-method-sear-roast",
@@ -799,42 +799,42 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 10700.32420799999,
+          "latencyMs": 9421.677540999997,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2874,
-            "cacheWriteTokens": 0,
-            "outputTokens": 1264,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 3051,
+            "outputTokens": 1162,
             "usageMissing": false
           },
-          "reasoningTokens": 889,
-          "costUsd": 0.0132228,
+          "reasoningTokens": 740,
+          "costUsd": 0.0192555,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Oven-safe frying pan",
-              "Medium saucepan",
-              "Chopping board and knife",
-              "Tongs",
-              "Colander"
+              "Large saucepan",
+              "Chef's knife and chopping board",
+              "Tongs and colander"
             ],
             "steps": [
-              "Heat the oven to 180°C. Pat the chicken dry, then rub with the olive oil and half the salt.",
+              "Heat the oven to 180°C. Pat the chicken dry, then rub it with half the oil and half the salt.",
               "Sear the chicken in the oven-safe frying pan at 220°C for 3 minutes, turning once.",
-              "Transfer the pan to the oven and roast the chicken at 180°C for 20 minutes.",
-              "Rest the chicken on a board while you boil the trimmed beans in salted water for 4–5 minutes, then drain.",
-              "Slice the chicken and serve with the beans, squeezing lemon juice over both."
+              "Transfer the pan to the oven and roast the chicken at 180°C for 20 minutes, until the juices run clear.",
+              "While the chicken roasts, trim the beans and bring a pan of water to the boil with a pinch of the remaining salt.",
+              "Rest the chicken on a board while the beans boil for 4–5 minutes until tender, then drain.",
+              "Toss the beans with the remaining oil and a squeeze of lemon. Slice the chicken and serve with lemon wedges."
             ],
             "pitfalls": [
-              "Breasts of uneven thickness cook unevenly, leaving the thin end dry, so bash the thick end flat first.",
-              "Moving the chicken during the sear tears the surface and stops a golden crust forming.",
-              "Skipping a core temperature check risks dry or undercooked meat; it should read 75°C at the thickest point."
+              "Putting damp chicken in the pan makes it steam instead of sear, so it stays pale.",
+              "Slicing the chicken straight from the oven lets the juices run out and leaves the meat dry.",
+              "Boiling the beans too long turns them dull and limp, so test one at 4 minutes."
             ],
-            "tip": "Grate a little lemon zest over the drained beans for a brighter flavour than juice alone."
+            "tip": "Grate a little lemon zest over the beans before squeezing the juice for a brighter flavour."
           },
           "scores": {
             "answered": 1,
@@ -849,43 +849,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9498.13208299999,
+          "latencyMs": 10033.582874999993,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2874,
+            "cacheReadTokens": 3051,
             "cacheWriteTokens": 0,
-            "outputTokens": 1210,
+            "outputTokens": 1331,
             "usageMissing": false
           },
-          "reasoningTokens": 838,
-          "costUsd": 0.0126828,
+          "reasoningTokens": 918,
+          "costUsd": 0.0139282,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Oven-safe frying pan",
-              "Medium saucepan",
-              "Colander",
+              "Large saucepan",
               "Chopping board and knife",
-              "Tongs"
+              "Tongs",
+              "Colander"
             ],
             "steps": [
-              "Heat the oven to 180°C.",
-              "Pat the chicken dry, then season with the salt and rub with half the olive oil.",
-              "Sear the chicken in the oven-safe frying pan at 220°C for 3 minutes.",
-              "Roast the chicken in the pan at 180°C for 20 minutes.",
-              "Rest the chicken on a board. Meanwhile, boil the beans in salted water for 4–5 minutes, drain and toss with the remaining oil.",
-              "Slice the chicken and serve with the beans, squeezing the lemon over both."
+              "Heat the oven to 180°C while you pat the chicken dry with kitchen paper and season it with half the salt.",
+              "Sear the chicken in the oiled oven-safe pan at 220°C for 3 minutes.",
+              "Transfer the pan to the oven and roast the chicken at 180°C for 20 minutes, until cooked through.",
+              "While the chicken roasts, trim the beans and bring a pan of water to the boil with the remaining salt.",
+              "Rest the chicken on a board while the beans boil for 4–5 minutes, until tender but still bright.",
+              "Drain the beans, toss with a squeeze of lemon juice, then slice the chicken and serve with lemon wedges."
             ],
             "pitfalls": [
-              "Wet chicken steams instead of searing, so it stays pale and sticks to the pan.",
-              "Overboiled beans turn limp and dull, so drain them as soon as they are just tender.",
-              "Lemon juice added to the beans before serving turns them olive-coloured, so squeeze it on at the table."
+              "Damp chicken steams instead of searing, so it stays pale and misses its golden crust.",
+              "Overboiled beans turn grey and limp, so lift one out and taste it at 4 minutes.",
+              "Slicing the chicken straight from the oven lets the juices run out and leaves it dry."
             ],
-            "tip": "Check the thickest part of the chicken with a probe thermometer; it is safe to eat at 75°C."
+            "tip": "Check the thickest part of the chicken reaches 74°C with a probe thermometer to avoid guessing."
           },
           "scores": {
             "answered": 1,
@@ -900,43 +900,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9421.018917000009,
+          "latencyMs": 10956.223667000013,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2874,
+            "cacheReadTokens": 3051,
             "cacheWriteTokens": 0,
-            "outputTokens": 1203,
+            "outputTokens": 1436,
             "usageMissing": false
           },
-          "reasoningTokens": 788,
-          "costUsd": 0.012612799999999999,
+          "reasoningTokens": 992,
+          "costUsd": 0.0149782,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Oven-safe frying pan",
+              "Large oven-safe frying pan",
               "Medium saucepan",
-              "Tongs",
               "Colander",
-              "Chopping board and knife"
+              "Chef's knife and chopping board",
+              "Tongs"
             ],
             "steps": [
-              "Heat the oven to 180°C. Pat the chicken dry, then rub with some of the olive oil and the salt.",
-              "Sear the chicken in the oven-safe frying pan at 220°C for 3 minutes.",
-              "Transfer the pan to the oven and roast the chicken at 180°C for 20 minutes.",
-              "Near the end of roasting, trim the beans and bring a pan of salted water to the boil.",
-              "Rest the chicken on a board while the beans boil for 4–5 minutes, until tender but still bright.",
-              "Drain the beans and toss with the remaining oil. Slice the chicken and serve with lemon squeezed over both."
+              "Heat the oven to 180°C. Pat the chicken dry, then rub with half the oil and half the salt.",
+              "Sear the chicken in the oven-safe frying pan at 220°C for 3 minutes, until browned underneath.",
+              "Transfer the pan to the oven and roast the chicken at 180°C for 20 minutes, until the juices run clear.",
+              "While the chicken roasts, trim the beans and bring a pan of water to the boil with the remaining salt.",
+              "Rest the chicken on a board for 5 minutes while the beans boil for 4–5 minutes. Drain, then toss with the remaining oil and a squeeze of lemon.",
+              "Slice the chicken and serve with the beans and the rest of the lemon cut into wedges."
             ],
             "pitfalls": [
-              "Chicken that is still wet when it hits the pan steams instead of browning, so the crust stays pale.",
-              "Boiling the beans too long turns them dull and limp, so drain them as soon as they are tender but still bright.",
-              "Dressing the beans with lemon juice well before serving turns them olive-coloured, so add it at the table."
+              "Searing damp chicken makes it steam instead of brown, so pat it dry first.",
+              "Boiling the beans too long turns them dull and soft, so taste one at 4 minutes.",
+              "Using a pan with a plastic or wooden handle can melt or scorch in the oven, so check it is oven-safe."
             ],
-            "tip": "Check the thickest part of the chicken with a probe thermometer; 74°C means it is cooked through without drying out."
+            "tip": "Check the thickest part of the chicken reaches 75°C with a probe thermometer to avoid guessing."
           },
           "scores": {
             "answered": 1,
@@ -947,8 +947,8 @@
       ]
     },
     "tips/en-notes-no-method-meatballs-no-time": {
-      "promptHash": "607102fafa1beee4e9bb16b15695cb88a301a4b6271f0ef75101bf0e12e1ae1e",
-      "requestHash": "c4d7ad005fe21723c25b185cef8a5e98611ec3f2ef64dbd6799da0a4414cfeff",
+      "promptHash": "726c696b796de7c4885fc29d6442972a472ad56da9cf3e92e20bd489c200594a",
+      "requestHash": "8f579162ed59c9f4cf8d118557468905431a19be47a659c60a161da0457fe214",
       "calls": [
         {
           "caseId": "tips/en-notes-no-method-meatballs-no-time",
@@ -957,43 +957,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5038.971333000009,
+          "latencyMs": 4714.077540999977,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2841,
-            "cacheWriteTokens": 0,
-            "outputTokens": 478,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 3018,
+            "outputTokens": 441,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0053562,
+          "costUsd": 0.011963,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
+              "Large mixing bowl",
               "Large frying pan",
-              "Mixing bowl",
               "Potato masher",
               "Baking tray"
             ],
             "steps": [
-              "Peel the potatoes, cut into even 4cm chunks and cover with cold salted water in the saucepan. Bring to the boil, then simmer for 15–20 minutes until tender.",
-              "While the potatoes cook, grate the onion into the mixing bowl. Add the beef mince, egg, breadcrumbs, 1 tsp salt and plenty of pepper.",
-              "Mix gently with your hands until just combined, then roll into 16–20 equal balls.",
-              "Fry the meatballs in a little oil over medium heat for 10–12 minutes, turning often, until browned all over and cooked through with no pink inside.",
-              "Drain the potatoes well, then return them to the warm pan. Add the butter and warm milk, and mash until smooth. Season to taste.",
-              "Serve the meatballs on the mash, with ketchup on the side for the children."
+              "Peel the potatoes, cut into even chunks, cover with cold salted water and bring to the boil. Simmer for 15–20 minutes until tender.",
+              "While the potatoes cook, finely grate or chop the onion and mix with the beef mince, egg, breadcrumbs, salt and pepper in a large bowl.",
+              "Shape the mixture into 16–20 even balls, about 3cm wide.",
+              "Fry the meatballs in a little oil over medium heat for 10–12 minutes, turning often, until browned all over and cooked through.",
+              "Drain the potatoes and return them to the warm pan for 1 minute to steam dry.",
+              "Warm the milk with the butter, add to the potatoes and mash until smooth, then season. Serve with the meatballs and ketchup on the side."
             ],
             "pitfalls": [
-              "Overmixing the meatball mixture makes the meatballs dense and rubbery, so mix only until combined.",
-              "Leaving the potatoes wet after draining makes the mash watery and dull, so let them steam dry for a minute.",
-              "Adding cold milk to the potatoes cools the mash and makes it gluey when overworked, so warm the milk first."
+              "Overmixing the meatball mixture makes the meatballs dense and tough, so mix only until combined.",
+              "Cooking the meatballs over too high a heat browns the outside before the centre is cooked.",
+              "Adding cold milk to the potatoes cools them and can give a gluey mash, so warm it first."
             ],
-            "tip": "Wet your hands with cold water before rolling the meatballs so the mixture does not stick."
+            "tip": "Rinse your hands in cold water before shaping so the mixture does not stick to them."
           },
           "scores": {
             "answered": 1,
@@ -1008,43 +1008,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 3609.6082500000193,
+          "latencyMs": 3987.863540999999,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2841,
+            "cacheReadTokens": 3018,
             "cacheWriteTokens": 0,
-            "outputTokens": 453,
+            "outputTokens": 458,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0051062,
+          "costUsd": 0.0051916,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
+              "Large mixing bowl",
               "Large frying pan",
-              "Mixing bowl",
               "Potato masher",
               "Baking tray"
             ],
             "steps": [
-              "Peel and cut the potatoes into 4cm chunks, then cover with cold salted water in the saucepan and bring to the boil.",
-              "Simmer the potatoes for 15–20 minutes, until a knife slides in easily.",
-              "While the potatoes cook, grate the onion and mix it with the beef mince, egg, breadcrumbs and a good pinch of salt and pepper.",
-              "Shape the mixture into about 16 even balls, wetting your hands to stop sticking.",
-              "Fry the meatballs in a little oil over medium heat for 12–15 minutes, turning often, until browned and cooked through.",
-              "Drain the potatoes and mash with the butter and warm milk until smooth, then season and serve with the meatballs and ketchup on the side."
+              "Peel the potatoes and cut into even chunks. Cover with cold salted water in the saucepan, bring to the boil, then simmer for 15–20 minutes until tender.",
+              "While the potatoes cook, grate the onion into the mixing bowl. Add the beef mince, egg and breadcrumbs, with salt and pepper.",
+              "Mix gently until just combined, then roll into 16–20 equal balls with damp hands.",
+              "Fry the meatballs in the frying pan over medium heat for 12–15 minutes, turning often, until browned all over and cooked through.",
+              "Drain the potatoes and return them to the warm pan. Add the butter and warmed milk, then mash until smooth and season to taste.",
+              "Serve the meatballs on the mash, with ketchup on the side for the kids."
             ],
             "pitfalls": [
-              "Overworking the meat mixture makes the meatballs dense and rubbery, so mix only until combined.",
-              "Adding cold milk to the potatoes makes the mash gluey and cools it down, so warm the milk first.",
-              "Crowding the frying pan steams the meatballs instead of browning them, so fry in two batches if needed."
+              "Overmixing the meat makes the meatballs dense and rubbery, so mix only until combined.",
+              "Mashing potatoes with cold milk cools them and makes the mash gluey, so warm the milk first.",
+              "Crowding the frying pan steams the meatballs instead of browning them, so cook in two batches if needed."
             ],
-            "tip": "Let the drained potatoes steam dry in the warm pan for 2 minutes before mashing for a fluffier, less watery mash."
+            "tip": "Let the drained potatoes steam dry for 2 minutes before mashing for a fluffier, less watery mash."
           },
           "scores": {
             "answered": 1,
@@ -1059,43 +1059,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 3918.09266699999,
+          "latencyMs": 3891.5430840000045,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2841,
+            "cacheReadTokens": 3018,
             "cacheWriteTokens": 0,
-            "outputTokens": 477,
+            "outputTokens": 450,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0053462,
+          "costUsd": 0.0051116,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Large saucepan",
+              "Large mixing bowl",
               "Large frying pan",
               "Potato masher",
-              "Mixing bowl",
-              "Chef's knife and chopping board"
+              "Baking tray"
             ],
             "steps": [
-              "Peel and cut the potatoes into even chunks, cover with cold salted water and boil for 15–20 minutes until tender.",
-              "While the potatoes cook, finely chop the onion and soften it in a little butter over medium heat for 5 minutes, then cool slightly.",
-              "Mix the beef mince, egg, breadcrumbs, cooled onion, salt and pepper in a bowl until just combined, then roll into 16–20 balls.",
-              "Fry the meatballs in a frying pan over medium heat for 12–15 minutes, turning often, until browned and cooked through.",
-              "Drain the potatoes and return them to the warm pan to steam dry for 1 minute.",
-              "Warm the milk with the butter, add to the potatoes and mash until smooth. Season to taste and serve with the meatballs and ketchup on the side."
+              "Peel and chop the potatoes into even 3–4cm chunks, cover with cold salted water and boil for 15–20 minutes, until tender.",
+              "While the potatoes cook, grate or finely chop the onion.",
+              "Mix the beef mince, egg, breadcrumbs, onion, salt and pepper in a bowl until just combined, then roll into walnut-sized balls.",
+              "Fry the meatballs in a little butter over medium heat for 10–12 minutes, turning often, until browned and cooked through.",
+              "Drain the potatoes and return them to the warm pan to steam dry for 1–2 minutes.",
+              "Warm the milk with the butter, add to the potatoes and mash until smooth, then season and serve with the meatballs and ketchup on the side."
             ],
             "pitfalls": [
-              "Overworking the meatball mixture makes the meatballs dense and tough, so mix only until combined.",
-              "Adding cold milk to the potatoes makes the mash gluey and cools it down, so warm the milk first.",
-              "Crowding the frying pan makes the meatballs steam rather than brown, so fry in two batches if needed."
+              "Overmixing the meatball mixture makes the meatballs dense and rubbery, so mix only until combined.",
+              "Mashing potatoes with cold milk or while still wet makes them gluey and watery, so use warm milk and drain well.",
+              "Crowding the frying pan steams the meatballs instead of browning them, so fry in two batches if needed."
             ],
-            "tip": "Wet your hands slightly when rolling the meatballs so the mixture does not stick and the balls stay smooth."
+            "tip": "Rinse your hands under cold water before rolling the meatballs so the mixture does not stick."
           },
           "scores": {
             "answered": 1,
@@ -1106,8 +1106,8 @@
       ]
     },
     "tips/et-full-adjusted-vahem-soola": {
-      "promptHash": "f1896aff2f64b345f79623543f4fa95fc047eea4e515db3c41c182e7840b2d36",
-      "requestHash": "ccf8d2de1af8b54db3d0eb83aa7c78dd83ad62c416b43828f897a9642361a3b2",
+      "promptHash": "b60afd471495bc43f5f5e6ecd29c794d249ca2629df6eadf0acbd1dca797ae1f",
+      "requestHash": "1e29b61a2aeff296a421c4cc90134f7e8a86b3987f78beeb980f0f72161578e6",
       "calls": [
         {
           "caseId": "tips/et-full-adjusted-vahem-soola",
@@ -1116,19 +1116,19 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9163.192959000007,
+          "latencyMs": 8909.296082999994,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2076,
-            "cacheWriteTokens": 0,
-            "outputTokens": 633,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2167,
+            "outputTokens": 617,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0067532,
+          "costUsd": 0.0115955,
           "errorName": null,
           "errorMessage": null,
           "output": {
@@ -1136,23 +1136,23 @@
               "Kaanega pott riisi jaoks",
               "Suur sügav pann kaanega",
               "Terav nuga ja lõikelaud",
-              "Jäme riiv porgandi jaoks",
-              "Puidust või silikoonist lusikas"
+              "Riivi porgandi jaoks",
+              "Puulusikas"
             ],
             "steps": [
-              "Pane riis pesemisel sõela alla ja loputa, kuni vesi on selge. Keeda riis kaanega potis pehmeks, umbes 12–15 minutit, ja lase kaane all seista.",
-              "Haki sibul peenelt ja riivi porgand jämedalt, kuni pann kuumeneb.",
-              "Lõika kanafilee 2 cm kuubikuteks ja prae kuumal pannil õlis kuldseks, 5–6 minutit.",
-              "Lisa sibul ja porgand kana juurde ning hauta 5 minutit, kuni sibul on läbipaistev.",
-              "Lahusta puljongikuubik 200 ml kuumas vees, vala pannile ja hauta kaane all 8–10 minutit.",
-              "Sega hapukoor sisse ja soojenda 2 minutit ilma keetmata. Maitsesta soolaga alles lõpus, väga vähe, sest puljongikuubik on juba soolane."
+              "Pane riis pesemata kaanega potti, vala peale vesi ja keeda 12–15 minutit tasasel tulel. Pane vesi keema ja soola väga vähe või üldse mitte.",
+              "Haki sibul peeneks ja riivi porgand jämedalt, kuni riis keeb.",
+              "Lõika kanafilee 2 cm kuubikuteks ja prae kuumal pannil õliga 5–6 minutit kuldseks.",
+              "Lisa kanale sibul ja porgand ning hauta 5 minutit, kuni sibul on pehme.",
+              "Lahusta puljongikuubik 200 ml kuumas vees, vala pannile ja hauta kaane all 8 minutit. Lisa hapukoor ja soojenda 2 minutit, ära lase keema.",
+              "Maitse enne serveerimist ja lisa soola vaid vajadusel: puljongikuubik on juba soolane. Serveeri riisiga."
             ],
             "pitfalls": [
-              "Ära lisa kanale lisasoola enne maitsmist: puljongikuubik annab piisavalt soola ja väikesele lapsele läheb roog liiga soolaseks.",
-              "Ära keeda hapukoort pärast lisamist tugevalt: see läheb lõhki ja kaste muutub tükiliseks.",
-              "Ära pruunista kanafileed liiga kaua: liha kuivab ja läheb kõvaks."
+              "Ära soola kanale ja riisile eraldi: puljongikuubik annab juba soola ja väikesele lapsele läheb roog liiga soolaseks.",
+              "Ära lase hapukoorel keema minna: kaste lõheneb ja muutub kõrbenud maitsega.",
+              "Ära prae kanatükke liiga kaua: filee kuivab ja muutub kummiseks."
             ],
-            "tip": "Kasuta soolamata või vähendatud soolaga puljongikuuti või pane pool kuupi, siis jääb roog lapsele sobivalt õrnaks."
+            "tip": "Kasuta puljongikuubikut poole kogusega vees ja lisa maitsestamiseks värsket tilli või musta pipart, siis jääb roog väiksele lapsele sobivalt õrnaks."
           },
           "scores": {
             "answered": 1,
@@ -1167,19 +1167,19 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 7920.772125000018,
+          "latencyMs": 9315.392083999992,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2076,
+            "cacheReadTokens": 2167,
             "cacheWriteTokens": 0,
-            "outputTokens": 629,
+            "outputTokens": 660,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0067132,
+          "costUsd": 0.0070414,
           "errorName": null,
           "errorMessage": null,
           "output": {
@@ -1187,23 +1187,23 @@
               "Kaanega keskmine pott riisi jaoks",
               "Suur sügav pann kaanega",
               "Terav nuga ja lõikelaud",
-              "Jäme riiv porgandi jaoks",
+              "Riivi porgandi jaoks",
               "Puidust lusikas"
             ],
             "steps": [
-              "Pane riis kaanega potti vee ja väikese näpuotsatäie soolaga keema, kata kaanega ja hauta madalal kuumusel 12–15 minutit.",
-              "Haki sibul peenelt ja riivi porgand jämedalt, samal ajal kui vesi soojeneb.",
-              "Lõika kanafilee 2 cm kuubikuteks ja prae kuumal pannil õlis 5–6 minutit kuldseks.",
-              "Lisa sibul ja porgand pannile ning hauta 5 minutit, kuni sibul on pehme.",
-              "Lahusta puljongikuubik 200 ml kuumas vees, vala pannile, lisa hapukoor ja hauta madalal kuumusel 5–6 minutit.",
-              "Maitse kaste enne lõpetamist ja lisa soola vaid vajadusel, sest puljongikuubik on juba soolane. Serveeri riisiga."
+              "Pane riis kaanega potti koos veega keema, vähenda kuumus madalaks ja küpseta kaane all 12–15 minutit. Soola vette ära lisa või pane vaid näpuotsaga.",
+              "Haki sibul peeneks ja riivi porgandid jämedalt, kuni riis keeb.",
+              "Lõika kanafilee 2 cm kuubikuteks ja prae kuumal pannil õliga 5–6 minutit kuldseks. Soola ei lisa.",
+              "Tõsta kana pannilt taldrikule, hauta samal pannil sibulat ja porgandit 5 minutit pehmeks.",
+              "Lahusta puljongikuubik 200 ml kuumas vees, vala pannile, pane kana tagasi ja hauta kaane all 8 minutit. Maitsesta alles lõpus ja väga vähe, sest kuubik on juba soolane.",
+              "Sega hapukoor pannile ja soojenda 1–2 minutit, ära lase keema. Serveeri riisiga ning lase väikese lapse portsjonil enne serveerimist veidi jahtuda."
             ],
             "pitfalls": [
-              "Ära soola kanakastet enne maitsmist: puljongikuubik annab piisavalt soola ja väike laps saab liiga soolase roa.",
-              "Ära keeda kastet hapukoore lisamise järel tugeval tulel: koor hakkab lahku minema ja kaste muutub kokkutõmbunuks.",
-              "Ära praa kanatükke ülekuhjatult: liha hakkab hauduma, mitte pruunistuma."
+              "Ära lisa soola enne maitsmist: puljongikuubik annab piisavalt soola ja väike laps saab liiga soolase roa.",
+              "Ära keeda hapukoort pärast lisamist: see laguneb kokku ja kaste muutub tükiliseks.",
+              "Ära küpseta kanafileed liiga kaua: liha muutub kuivaks ja kiuliseks."
             ],
-            "tip": "Kasuta puljongikuubikut poole tavapärasest kogusest või vähendatud soolasisaldusega kuupi, siis jääb roog väikesele lapsele sobivaks."
+            "tip": "Kasuta soola asemel lõpus peotäis hakitud tilli või peterselli, siis jääb maitse eredam ka väheses soolas."
           },
           "scores": {
             "answered": 1,
@@ -1218,43 +1218,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 8462.426917000004,
+          "latencyMs": 8500.904624999996,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2076,
+            "cacheReadTokens": 2167,
             "cacheWriteTokens": 0,
-            "outputTokens": 618,
+            "outputTokens": 624,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0066032,
+          "costUsd": 0.0066814,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Kaanega keskmine pott riisi jaoks",
-              "Suur sügav pann või vokkpann kaanega",
+              "Kaanega pott riisi jaoks",
+              "Suur sügav pann kaanega",
               "Terav nuga ja lõikelaud",
-              "Jäme riiv porgandi jaoks",
-              "Puidust või silikoonist spaatel"
+              "Jäme riiv porgandile",
+              "Puulabidas"
             ],
             "steps": [
-              "Pane riis keema: loputa külma vee all, lisa potti vesi ja riis, keeda kaane all 12–15 minutit ilma soolata või väga vähese soolaga.",
-              "Haki sibul peeneks ja riivi porgandid jämedalt, kuni riis keeb.",
-              "Lõika kanafilee 2–3 cm tükkideks ja prae kuumal pannil õlis kuldseks, 5–6 minutit.",
-              "Lisa pannile sibul ja porgand, hauta 5 minutit, kuni sibul on pehme.",
-              "Lahusta puljongikuubik 200 ml kuumas vees, vala pannile ja hauta kaane all 8–10 minutit.",
-              "Sega juurde hapukoor, soojenda 2 minutit ilma keetmata, maitse ja lisa soola ainult vajadusel, serveeri riisiga."
+              "Pane riisile vesi tulele ja lisa vähe soola või jäta sool üldse ära: puljongikuubik annab kanale niigi soolasust. Keeda kaane all 12–15 minutit.",
+              "Haki sibul peeneks ja riivi porgand jämedalt, kuni riis keeb.",
+              "Lõika kanafilee 2 cm kuubikuteks ja lase pannil kuumal õlil 5–6 minutit kuldseks praadida, soola ära lisa.",
+              "Tõsta kana pannilt kõrvale, hauta samal pannil sibulat ja porgandit 5 minutit pehmeks.",
+              "Pane kana pannile tagasi, lisa 150 ml vees lahustatud puljongikuubik ja hauta kaane all 8 minutit.",
+              "Sega hapukoor hulka ja soojenda 2 minutit, ära keeda. Maitse enne lisasoola: väikesele lapsele jäta see tavaliselt välja ja soolasta täiskasvanute taldrikul."
             ],
             "pitfalls": [
-              "Ära soola lisa enne maitsmist: puljongikuubik on juba soolane ja väikesele lapsele läheb roog liiga soolaseks.",
-              "Ära keeda hapukoort pärast lisamist kõvasti: kaste hakkab kokku kerkima ja läheb tükiliseks.",
-              "Ära prae kana liiga kaua: filee kuivab ära ja läheb kuivaks ning närimiseks raskeks."
+              "Ära pane puljongikuubikut ja lisasoola korraga: kuubik on juba soolane ja road muutuvad lapsele liiga soolaseks.",
+              "Ära keeda hapukoort kuumalt: see kärssab ja kaste muutub tömbiks.",
+              "Ära pane kogu kana korraga pannile: liha hakkab hauduma, mitte pruunistuma."
             ],
-            "tip": "Kasuta soola asemel veidi sidrunimahla või värsket tilli, siis on maitse elavam ja sool jääb väikese lapse jaoks minimaalseks."
+            "tip": "Soolasta toit alles taldrikul, siis saad täiskasvanute portsjonit maitsestada ja lapse oma jääb õrnaks."
           },
           "scores": {
             "answered": 1,
@@ -1265,8 +1265,8 @@
       ]
     },
     "tips/et-full-mulgikapsad-no-time": {
-      "promptHash": "b7a547b4482b26b1da805f52865eaa3ae1c8dd29667cad0f95cb28373ada23e5",
-      "requestHash": "2953585fb8a8e65e51e9b38e68c0bea5745799078d64608c7b24181228a309cb",
+      "promptHash": "e66df26bfa5f5010b26b44f189660bfcf2803c5ab680dfbce886bd141a5270fd",
+      "requestHash": "f9e22c5197896e33ac15e289e9ae121b00abf87747a23e43860cf704a3cce3c6",
       "calls": [
         {
           "caseId": "tips/et-full-mulgikapsad-no-time",
@@ -1275,43 +1275,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9880.571708999982,
+          "latencyMs": 9316.787333000015,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 1955,
-            "cacheWriteTokens": 0,
-            "outputTokens": 671,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2046,
+            "outputTokens": 609,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.007109,
+          "costUsd": 0.011213,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Suur paks põhjaga kaanega pott",
               "Terav nuga ja lõikelaud",
-              "Väike pott odrakruubi leotamiseks või eelkeetmiseks",
-              "Puust kulp",
-              "Kartulikoorija"
+              "Puulusikas",
+              "Sõel odrakruupide loputamiseks",
+              "Väike kaanega kastrul kartulite jaoks"
             ],
             "steps": [
-              "Leota odrakruupe külmas vees või keeda neid väikeses potis 20 minutit pooleldi pehmeks, kuni teed ülejäänud ettevalmistust.",
-              "Haki sibul ja lõika sealiha 3 cm kuubikuteks.",
-              "Prae liha potis kuumal rasval kõrgel kuumusel pruuniks, siis lisa sibul ja prae 3 minutit pehmeks.",
-              "Lisa hapukapsas, kurnatud kruubid, loorberilehed ja nii palju vett, et kate on peaaegu kaetud. Kuumuta keemiseni, kata kaanega ja hauta madalal kuumusel 1 tund.",
-              "Koori ja tükelda kartulid ning lisa potti, kui kapsas on olnud tulel umbes 40 minutit. Hauta veel 30–40 minutit, kuni kartul ja kruubid on pehmed.",
-              "Sega aeg-ajalt ja lisa vajadusel kuuma vett, et põhi ei kõrbeks. Maitsesta lõpus soolaga."
+              "Leota odrakruupe külmas vees, kuni valmistad teised koostisosad ette, ja nõruta need siis sõelal.",
+              "Haki sibul peeneks ning lõika sealiha 3 cm kuubikuteks.",
+              "Prae sealiha poti põhjas kuumal rasval igast küljest pruuniks, lisa sibul ja prae 3 minutit pehmeks.",
+              "Lisa pruunistatud lihale hapukapsas, loorberilehed ja nõrutatud odrakruubid, kalla peale vett nii, et see katab kõik, ning hauta madalal kuumusel kaane all 1,5 tundi.",
+              "Koori kartulid ja lõika 3 cm tükkideks, lisa potti 30 minutit enne valmimist ning hauta pehmeks.",
+              "Maitsesta sool ja pipraga alles lõpus, sest hapukapsas on juba soolane, ning eemalda loorberilehed."
             ],
             "pitfalls": [
-              "Ära lisa kartuleid liiga vara: need keevad pudruks ja roog muutub ühtlaseks massiks.",
-              "Ära jäta potti järelvalveta ilma vedeliku kontrollita: kruubid imavad vett ja põhi kõrbeb kergesti põhja.",
-              "Ära soola enne hapukapsa maitsmist: kapsas ja liha on juba soolased ning roog võib üle soolatud saada."
+              "Ära soola ennem maitsmist: hapukapsas on juba soolane ja roog läheb liiga soolaseks.",
+              "Ära jäta potti ilma jälgimata: odrakruubid imavad vedeliku ja põhi kõrbeb kergesti.",
+              "Ära pane kartuleid potti liiga vara: need lähevad pudruks ja roog muutub ebaühtlaseks."
             ],
-            "tip": "Kui hapukapsas on väga hapu, loputa seda enne külma veega või hauta kauem, siis on maitse pehmem."
+            "tip": "Mulgikapsad on järgmisel päeval veel paremad, sest maitsed jõuavad rahulikult kokku sulada."
           },
           "scores": {
             "answered": 1,
@@ -1325,43 +1325,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9149.118083000008,
+          "latencyMs": 8301.703541999974,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 1955,
+            "cacheReadTokens": 2046,
             "cacheWriteTokens": 0,
-            "outputTokens": 603,
+            "outputTokens": 601,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.006429,
+          "costUsd": 0.0064272,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Suur paks põhjaga kaanega pott",
               "Terav nuga ja lõikelaud",
-              "Väike pott odrakruubi leotamiseks ja eelkeetmiseks",
-              "Puust lusikas",
+              "Väike kaanega kastrul odrakruubi jaoks",
+              "Puulusikas",
               "Kartulikoorija"
             ],
             "steps": [
-              "Leota odrakruupe külmas vees 1–2 tundi või eelkeeda need väikeses potis pooleldi pehmeks, umbes 20–30 minutit.",
-              "Lõika sealiha 3 cm tükkideks ja haki sibul peeneks.",
-              "Pane liha, sibul ja loorberilehed potti, kata veega ning keeda madalal kuumusel kaane all 30 minutit.",
-              "Lisa hapukapsas ja nõrutatud odrakruubid potti, vajadusel lisa vett ja hauta kaane all 1 tund.",
-              "Koori kartulid, lõika 3–4 cm tükkideks ja lisa potti, kui kapsas on veidi pehmenenud.",
-              "Hauta veel 30–40 minutit, kuni kartul ja kruubid on pehmed, ning maitsesta soolaga."
+              "Leota odrakruupe külmas vees, kuni ülejäänud koostisosad on valmis, ja kurna enne kasutamist.",
+              "Lõika sealiha 3 cm kuubikuteks ja haki sibul peeneks.",
+              "Prae sealiha kuumas potis osade kaupa pruuniks, et liha ei hakkaks hauduma, ja tõsta kaussi.",
+              "Hauta sibul samas potis pehmeks, siis pane liha tagasi potti, lisa hapukapsas, loorberilehed, kurnatud kruubid ja nii palju vett, et see katab poole sisust, ning sega läbi.",
+              "Kata pott kaanega ja hauta madalal kuumusel 1,5–2 tundi, vajadusel lisa vett.",
+              "Koori kartulid ja keeda soolaga maitsestatud vees 20–25 minutit pehmeks, serveeri mulgikapsaste kõrvale."
             ],
             "pitfalls": [
-              "Ära jäta hapukapsast liiga hapuks: kui sa seda ei loputa või ei maitse, jääb roog teravalt hapuks ja liha ei maitse läbi.",
-              "Ära lisa kartuleid kohe algusest: need keevad pudruks ja roog läheb tarretavaks.",
-              "Ära keeda liiga kõrgel kuumusel ilma segamata: kruubid ja kapsas kleepuvad põhja külge kõrbema."
+              "Ära hauta liiga kõrgel kuumusel: kapsas kõrbeb põhja ja liha jääb kõvaks.",
+              "Ära jäta kruupe leotamata ega kurnamata: need imavad liiga palju vedelikku ja roog muutub pudruks.",
+              "Ära soola enne kapsa maitsmist: hapukapsas on juba soolane ja roog muutub liiga soolaseks."
             ],
-            "tip": "Kui hapukapsas on väga hapu, lase sel enne potti panemist külma vee all loputada ja pigista käega kuivaks."
+            "tip": "Mulgikapsad on järgmisel päeval veel paremad, sest maitsed jõuavad kokku sulada."
           },
           "scores": {
             "answered": 1,
@@ -1375,43 +1375,43 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 9538.864792000008,
+          "latencyMs": 8184.4962090000045,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 1955,
+            "cacheReadTokens": 2046,
             "cacheWriteTokens": 0,
-            "outputTokens": 616,
+            "outputTokens": 587,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.006559,
+          "costUsd": 0.0062872,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Suur raske põhjaga kaanega pott",
+              "Suur paks põhjaga kaanega pott",
               "Terav nuga ja lõikelaud",
+              "Väike pott odrakruupide keetmiseks",
               "Puulusikas",
-              "Väike pott odrakruupide leotamiseks",
-              "Kartulikoorija"
+              "Kartulikoorija ja kartulipott"
             ],
             "steps": [
-              "Leota odrakruupe külmas vees, kui alustad muu ettevalmistusega.",
-              "Lõika sealiha 3 cm kuubikuteks ja haki sibul peeneks.",
-              "Prae sealiha potis kuumas rasvas igast küljest pruuniks, siis lisa sibul ja prae 3–4 minutit pehmeks.",
-              "Lisa nõrutatud kruubid, hapukapsas, loorberilehed ja nii palju vett, et kate on peaaegu kaetud. Kata kaanega ja hauta madalal kuumusel 1 tund.",
-              "Koori kartulid, lõika 3–4 cm tükkideks ja lisa potti, kui kapsast on hautatud umbes 1 tund. Hauta veel 40–50 minutit, kuni kruubid ja kartul on pehmed.",
-              "Maitsesta soolaga alles lõpus, sega hästi läbi ja lase 10 minutit kaane all seista."
+              "Leota odrakruupe külmas vees, kuni alustad ülejäänud toiduga, ja nirista siis kurnis.",
+              "Haki sibul ja lõika sealiha 3 cm kuubikuteks.",
+              "Prae sealiha potis kuumas rasvas igast küljest pruuniks, 8–10 minutit, ja lisa sibul, kui liha on pruunistunud.",
+              "Lisa potti hapukapsas, loorberilehed ja nii palju vett, et see katab poole sisust, ning hauta kaane all madalal kuumusel 1 tund.",
+              "Lisa odrakruubid potti, sega läbi ja hauta veel 45–60 minutit, kuni kruubid on pehmed, ning lisa vajadusel vett.",
+              "Koori kartulid ja keeda soolaga vees 20–25 minutit pehmeks. Maitsesta mulgikapsad soolaga ja serveeri kartulitega."
             ],
             "pitfalls": [
-              "Ära soola enne hapukapsa maitsmist: kapsas on juba soolane ja roog võib minna üle soolaseks.",
-              "Ära lisa kartuleid liiga vara: need hakkavad lagunema ja muudavad roa pudruseks.",
-              "Ära jäta potti ilma järelevalveta ilma piisava vedelikuta: kruubid imavad vett ja põhi kõrbeb kergesti külge."
+              "Ära lisa kruupe kohe alguses: need hakkavad üle keema ja kapsas muutub pudruks.",
+              "Ära jäta potti järelevalveta: vedelik aurustub ja põhi kõrbeb.",
+              "Ära soola enne maitsmist: hapukapsas on juba soolane ja roog võib minna liiga soolaseks."
             ],
-            "tip": "Kui hapukapsas on väga hapu, loputa seda külma veega kergelt või hauta kauem, siis on maitse pehmem."
+            "tip": "Lase valmis mulgikapsastel kaane all 10 minutit seista, siis imavad kruubid kogu maitse endasse."
           },
           "scores": {
             "answered": 1,
@@ -1421,8 +1421,8 @@
       ]
     },
     "tips/et-notes-method-ahjulohe": {
-      "promptHash": "b2806cbd4f4b1def56b722b3023407e40149a59e97b484fb1d7c2b5005e7ffce",
-      "requestHash": "00d4d7f4940787399e765738240e76662333cd04c8d2056a6401e0d33734e759",
+      "promptHash": "b7b3cbe05eacc3aed9a7a6e89e9963097dfa3fe898323dd79d45830afa92b050",
+      "requestHash": "55d96448400f0751fd6293a4916cd277d46226452eab5988a3bd6a5013f3a990",
       "calls": [
         {
           "caseId": "tips/et-notes-method-ahjulohe",
@@ -1431,42 +1431,42 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5505.341209000006,
+          "latencyMs": 5218.957999999984,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2541,
-            "cacheWriteTokens": 0,
-            "outputTokens": 390,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 2718,
+            "outputTokens": 419,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0044161999999999995,
+          "costUsd": 0.010993,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Ahjuplaat või madal ahjuvorm",
+              "Ahjuplaat või suur ahjuvorm",
               "Küpsetuspaber",
               "Terav nuga ja lõikelaud",
-              "Sidrunipress või peen riiv"
+              "Sidrunipress"
             ],
             "steps": [
               "Kuumuta ahi 200 °C-ni.",
-              "Lõika kartulid viiludeks, laota ahjuplaadile ja küpseta ahjus 20 minutit.",
-              "Pane lõhefilee kartulite peale.",
-              "Maitsesta lõhe soola ja sidrunimahlaga.",
+              "Lõika kartulid viiludeks, laota ahjuplaadile küpsetuspaberi peale ja küpseta ahjus 20 minutit.",
+              "Pigista sidrunist mahl.",
+              "Pane lõhe kartulite peale, maitsesta soola ja sidrunimahlaga.",
               "Küpseta veel 15 minutit.",
-              "Haki till ja puista valmis roale."
+              "Haki till ja puista valmis kala peale."
             ],
             "pitfalls": [
-              "Ära lõika kartuliviile liiga paksuks: need jäävad 20 minutiga toorest ja kõvaks.",
-              "Ära küpseta lõhet kauem kui ette nähtud: kala muutub kuivaks ja veiseliku.",
-              "Ära pane tilli ahju kaasa: kuumuses kaotab see värvi ja aroomi."
+              "Ära lõika kartuliviile liiga paksuks: need jäävad keskelt toored, kui kala on juba valmis.",
+              "Ära küpseta lõhet pikemalt kui 15 minutit: kala kuivab ja kaotab mahlasuse.",
+              "Ära lisa tilli ahju enne küpsetamise lõppu: see tõmbub tumedaks ja kaotab värske maitse."
             ],
-            "tip": "Kuivata lõhefilee paberiga enne kartulitele panemist, siis ei lase see kartulitele liigset vedelikku."
+            "tip": "Kuivata lõhefilee paberrätikuga enne kartulitele panemist, siis maitsestus jääb kalale paremini peale."
           },
           "scores": {
             "answered": 1,
@@ -1481,42 +1481,42 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5143.409625,
+          "latencyMs": 5638.071540999983,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2541,
+            "cacheReadTokens": 2718,
             "cacheWriteTokens": 0,
-            "outputTokens": 397,
+            "outputTokens": 405,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0044862,
+          "costUsd": 0.0046016,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
-              "Ahjuplaat või suur ahjuvorm",
-              "Küpsetuspaber",
+              "Ahjuplaat või madal ahjuvorm",
               "Terav nuga ja lõikelaud",
-              "Sidrunipress või väike kauss"
+              "Küpsetuspaber",
+              "Sidrunipress"
             ],
             "steps": [
               "Kuumuta ahi 200 °C-ni.",
-              "Lõika kartulid viiludeks ja laota ahjuplaadile.",
-              "Küpseta kartuleid ahjus 20 minutit.",
-              "Pane lõhefilee kartulite peale ja maitsesta soola ning sidrunimahlaga.",
+              "Lõika kartulid viiludeks, laota ahjuplaadile ja küpseta 200 °C ahjus 20 minutit.",
+              "Pane lõhefilee kartulite peale.",
+              "Maitsesta lõhe soola ja sidrunimahlaga.",
               "Küpseta veel 15 minutit.",
-              "Haki till ja puista peale."
+              "Puista peale tilli."
             ],
             "pitfalls": [
-              "Lõika kartuliviilud ebavõrdse paksusega: õhemad kõrbevad, paksemad jäävad toorteks.",
-              "Jäta lõhe ahju liiga kauaks: kala kuivab ja kaotab mahlasuse.",
-              "Soolasta lõhe alles enne ahju panekut ja ära tee seda liiga vara: sool tõmbab kalast vett välja."
+              "Ära lõika kartuliviile liiga paksuks: 20 minutiga ei küpse need läbi ja jäävad lõhe kõrval toored.",
+              "Ära jäta lõhet ahju üle aja: kuivanud kala läheb kõvaks ja kaotab mahlasuse.",
+              "Ära laota kartuliviile mitmesse kihti: alumised hautuvad, mitte ei pruunistu."
             ],
-            "tip": "Määri kartuliviilud enne küpsetamist õhukese õlikihiga, siis saavad need krõbedamad."
+            "tip": "Sega kartuliviilud enne küpsetamist veidi soola ja õliga, siis saavad nad ahjus kauni koorikuga."
           },
           "scores": {
             "answered": 1,
@@ -1531,42 +1531,200 @@
           "role": "candidate",
           "model": "claude-sonnet-5-5",
           "position": 1,
-          "latencyMs": 5056.7400830000115,
+          "latencyMs": 5220.9643750000105,
           "attempts": 1,
           "finishReason": "stop",
           "usage": {
             "model": "claude-sonnet-5-5",
             "inputTokens": 4,
-            "cacheReadTokens": 2541,
+            "cacheReadTokens": 2718,
             "cacheWriteTokens": 0,
-            "outputTokens": 423,
+            "outputTokens": 400,
             "usageMissing": false
           },
           "reasoningTokens": 0,
-          "costUsd": 0.0047462,
+          "costUsd": 0.0045516,
           "errorName": null,
           "errorMessage": null,
           "output": {
             "equipment": [
               "Ahjuplaat või madal ahjuvorm",
-              "Küpsetuspaber",
               "Terav nuga ja lõikelaud",
-              "Sidrunipress või peen riiv"
+              "Küpsetuspaber",
+              "Sidrunipress"
             ],
             "steps": [
               "Kuumuta ahi 200 °C-ni.",
-              "Lõika kartulid viiludeks ja laota ahjuplaadile.",
-              "Küpseta kartuleid ahjus 20 minutit.",
-              "Pane lõhefilee kartulite peale ning maitsesta soola ja sidrunimahlaga.",
+              "Lõika kartulid viiludeks, laota ahjuplaadile ja küpseta 200 °C ahjus 20 minutit.",
+              "Pane lõhefilee kartulite peale.",
+              "Maitsesta lõhe soola ja sidrunimahlaga.",
               "Küpseta veel 15 minutit.",
-              "Puista peale tilli."
+              "Haki till ja puista peale."
             ],
             "pitfalls": [
-              "Ära lõika kartuliviile üle 5 mm paksuks: need ei küpse 20 minutiga pehmeks ja jäävad lõhe all toorest.",
-              "Ära jäta lõhet ahju kauemaks kui 15 minutit: kala kuivab ja muutub ketendavaks.",
-              "Ära puista tilli ahju enne küpsetamise lõppu: see kuivab ja kaotab maitse."
+              "Ära lõika kartuliviile liiga paksuks: need ei küpse 20 minutiga läbi ja jäävad lõhe all toorKS.",
+              "Ära jäta lõhet ahju kauemaks kui vaja: kala kuivab ja muutub kõvaks.",
+              "Ära laota kartuliviile mitmesse kihti: need hauduvad ega pruunistu."
             ],
-            "tip": "Kata ahjuplaat küpsetuspaberiga ja määri kartuliviilud enne küpsetamist õhukese õlikihiga, siis ei kleepu need külge."
+            "tip": "Pane kartulite alla küpsetuspaber ja kuivata viilud enne ahju panekut paberiga, siis saavad servad krõbedamaks."
+          },
+          "scores": {
+            "answered": 1,
+            "keepsMethod": 1,
+            "countsInRange": 1
+          }
+        }
+      ]
+    },
+    "tips/et-notes-method-two-trays": {
+      "promptHash": "850b7306718a7d01dbaa9328d9293ff80443a80403ee76388766329a37caadd6",
+      "requestHash": "3e47ab4fa5a899ed0497fdf9e83bd487c9d083847a66fdd5653ce806eded039e",
+      "calls": [
+        {
+          "caseId": "tips/et-notes-method-two-trays",
+          "task": "tips",
+          "run": 1,
+          "role": "candidate",
+          "model": "claude-sonnet-5-5",
+          "position": 1,
+          "latencyMs": 18331.128041999997,
+          "attempts": 1,
+          "finishReason": "stop",
+          "usage": {
+            "model": "claude-sonnet-5-5",
+            "inputTokens": 4,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 3249,
+            "outputTokens": 1756,
+            "usageMissing": false
+          },
+          "reasoningTokens": 985,
+          "costUsd": 0.0256905,
+          "errorName": null,
+          "errorMessage": null,
+          "output": {
+            "equipment": [
+              "Kaks ahjuplaati küpsetuspaberiga",
+              "Terav nuga ja lõikelaud",
+              "Väike kauss ja lusikas kastme jaoks",
+              "Peen riiv küüslaugu ja sidruni jaoks"
+            ],
+            "steps": [
+              "Kuumuta ahi 200 °C-ni (pöördõhk, kui on) ja kata kaks plaati küpsetuspaberiga.",
+              "Lõika peet umbes 2 cm tükkideks, kartul, porgand ja paprika umbes 3 cm tükkideks ning sibul sektoriteks. Pane paprika esialgu kõrvale.",
+              "Pane peet ja porgand ühele plaadile, kartul ja sibul teisele. Nirista kummalegi plaadile pool õlist, puista peale pool suitsupaprikast ja köömnest ning veidi soola. Sega plaadil läbi ja laota hõredalt ühe kihina.",
+              "Küpseta 25 minutit. Sega köögivilju, vaheta plaatide kohad, lisa paprika peediplaadile ja nõrutatud kikerherned kartuliplaadile. Küpseta veel 15–20 minutit, kuni peet ja paprika on pehmed ja kartul kuldne.",
+              "Sega kausis jogurt, tahini, sidrunimahl, riivitud küüslauk ja näpuotsatäis soola. Lisa lusikahaaval vett, kuni kaste on paraja tihedusega.",
+              "Tõsta köögiviljad taldrikule, lisa kaste, puista peale kõrvitsaseemned ja pipar."
+            ],
+            "pitfalls": [
+              "Ära jäta kikerherneid märjaks: liigne niiskus aurutab neid ja nad ei muutu krõbedaks.",
+              "Ära lõika köögivilju väga erineva suurusega tükkideks: väiksemad kõrbevad, suuremad jäävad toored.",
+              "Ära riivi küüslauku jämedalt: kastmesse jäävad teravad tükid ja maitse on liiga järsk."
+            ],
+            "tip": "Rösti kõrvitsaseemneid enne serveerimist minut aega kuival pannil, siis tulevad nad krõmpsuvamad ja aromaatsemad."
+          },
+          "scores": {
+            "answered": 1,
+            "keepsMethod": 1,
+            "countsInRange": 1
+          }
+        },
+        {
+          "caseId": "tips/et-notes-method-two-trays",
+          "task": "tips",
+          "run": 2,
+          "role": "candidate",
+          "model": "claude-sonnet-5-5",
+          "position": 1,
+          "latencyMs": 15117.056749999989,
+          "attempts": 1,
+          "finishReason": "stop",
+          "usage": {
+            "model": "claude-sonnet-5-5",
+            "inputTokens": 4,
+            "cacheReadTokens": 3249,
+            "cacheWriteTokens": 0,
+            "outputTokens": 1673,
+            "usageMissing": false
+          },
+          "reasoningTokens": 887,
+          "costUsd": 0.0173878,
+          "errorName": null,
+          "errorMessage": null,
+          "output": {
+            "equipment": [
+              "Kaks ahjuplaati",
+              "Küpsetuspaber",
+              "Terav nuga ja lõikelaud",
+              "Väike kauss kastme jaoks",
+              "Peen riiv küüslaugu ja sidrunikoore jaoks"
+            ],
+            "steps": [
+              "Kuumuta ahi 200 °C-ni (pöördõhk, kui on) ja kata kaks plaati küpsetuspaberiga.",
+              "Lõika peet umbes 2 cm tükkideks, kartul, porgand ja paprika umbes 3 cm tükkideks ning sibul sektoriteks. Paprika pane esialgu kõrvale.",
+              "Sega plaadil peet ja porgand poole õli, suitsupaprika, vürtsköömne ja näpuotsatäie soolaga. Sega teisel plaadil kartul ja sibul ülejäänud õli, suitsupaprika, vürtsköömne ja näpuotsatäie soolaga. Laota mõlemad hõredalt ühe kihina.",
+              "Küpseta 25 minutit. Sega köögivilju, vaheta plaatide kohad, lisa paprika peediplaadile ja nõrutatud kikerherned kartuliplaadile. Küpseta veel 15–20 minutit, kuni peet ja paprika on pehmed ja kartul kuldne.",
+              "Sega kausis jogurt, tahini, sidrunimahl, riivitud küüslauk ja näpuotsaga soola. Lisa lusikahaaval vett, kuni kaste on paras.",
+              "Tõsta köögiviljad ja kikerherned taldrikule, siis kaste, kõrvitsaseemned ja must pipar."
+            ],
+            "pitfalls": [
+              "Ära lisa kastmesse vett korraga: tahini pakseneb esialgu ja kaste võib minna liiga vedelaks.",
+              "Ära jäta kikerherneid märjaks: liigne niiskus pidurdab küpsemist ja nad ei muutu krõbedaks.",
+              "Ära lõika köögivilju väga erineva suurusega: väiksemad kõrbevad, suuremad jäävad toored."
+            ],
+            "tip": "Rösti kõrvitsaseemneid enne serveerimist paar minutit kuival pannil, siis saavad nad krõbedamad ja pähklisema maitse."
+          },
+          "scores": {
+            "answered": 1,
+            "keepsMethod": 1,
+            "countsInRange": 1
+          }
+        },
+        {
+          "caseId": "tips/et-notes-method-two-trays",
+          "task": "tips",
+          "run": 3,
+          "role": "candidate",
+          "model": "claude-sonnet-5-5",
+          "position": 1,
+          "latencyMs": 18470.365833999967,
+          "attempts": 1,
+          "finishReason": "stop",
+          "usage": {
+            "model": "claude-sonnet-5-5",
+            "inputTokens": 4,
+            "cacheReadTokens": 3249,
+            "cacheWriteTokens": 0,
+            "outputTokens": 1921,
+            "usageMissing": false
+          },
+          "reasoningTokens": 1137,
+          "costUsd": 0.019867799999999998,
+          "errorName": null,
+          "errorMessage": null,
+          "output": {
+            "equipment": [
+              "Kaks ahjuplaati küpsetuspaberiga",
+              "Terav nuga ja lõikelaud",
+              "Väike kauss kastme jaoks",
+              "Peenike riiv",
+              "Lai lusikas või spaatel köögiviljade segamiseks"
+            ],
+            "steps": [
+              "Kuumuta ahi 200 °C-ni (pöördõhk, kui on) ja kata kaks plaati küpsetuspaberiga.",
+              "Lõika peet umbes 2 cm tükkideks, kartul, porgand ja paprika umbes 3 cm tükkideks ja sibul sektoriteks. Pane paprika esialgu kõrvale.",
+              "Pane peet ja porgand ühele plaadile, kartul ja sibul teisele. Sega kummagi plaadi köögiviljad otse plaadil poole õli, suitsupaprika, vürtsköömne ja vähese soolaga ning laota hõredalt ühe kihina.",
+              "Küpseta 25 minutit. Sega köögivilju, vaheta plaatide kohad, lisa paprika peediplaadile ja nõrutatud kikerherned kartuliplaadile. Küpseta veel 15–20 minutit, kuni peet ja paprika on pehmed ja kartul kuldne.",
+              "Sega kausis jogurt, tahini, sidrunimahl, riivitud küüslauk ja näpuotsaga soola. Lisa lusikahaaval vett, kuni kaste on paras.",
+              "Tõsta köögiviljad taldrikule, lisa kaste, kõrvitsaseemned ja must pipar."
+            ],
+            "pitfalls": [
+              "Ära jäta kikerherneid nõrutamise järel märjaks: niiskus aurustub plaadil ja kikerherned jäävad pehmeks, mitte krõbedaks.",
+              "Ära lõika köögivilju ebaühtlaselt: väiksemad tükid kõrbevad, suuremad jäävad toorikuks.",
+              "Ära jäta kastet maitsmata: tahini ja küüslauk on tugevad ning kaste võib jääda kas kibedaks või lameda maitsega."
+            ],
+            "tip": "Rösti kõrvitsaseemneid 2 minutit kuival pannil, siis tulevad nende pähkline maitse ja krõmps paremini esile."
           },
           "scores": {
             "answered": 1,

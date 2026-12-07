@@ -35,6 +35,14 @@ function notesInput(overrides: Partial<NotesPrepStepsPromptInput> = {}): NotesPr
 }
 
 describe('buildFullStepsPrompt', () => {
+  it('asks to keep apart what a later step separates (HON-1658)', () => {
+    const result = buildFullStepsPrompt(fullInput())
+
+    expect(result).toContain(
+      'Never mix ingredients in one step when a later step separates them again. Where ingredients go to different trays or pans, or cook for different times, divide them first and season each group where it cooks. Keep a mix that has a purpose: a marinade for one ingredient, or ingredients that stay together.',
+    )
+  })
+
   it('includes meal name, servings, and ingredients', () => {
     const result = buildFullStepsPrompt(fullInput())
 
@@ -127,6 +135,17 @@ describe('buildFullStepsPrompt', () => {
 })
 
 describe('buildStepsFromNotesPrompt', () => {
+  it('divides what the notes mix and then separate, and adds no bowl (HON-1658)', () => {
+    const result = buildStepsFromNotesPrompt(notesInput())
+
+    expect(result).toContain(
+      'Never mix ingredients in one step when a later step separates them again. Where ingredients go to different trays or pans, or cook for different times, divide them first and season each group where it cooks. Keep a mix that has a purpose: a marinade for one ingredient, or ingredients that stay together.',
+    )
+    expect(result).toContain(
+      "- One exception to keeping the method: where the notes mix ingredients and a later step separates them, divide them first and season each group where it cooks. Keep the groups, times, temperatures and the rest of the method. Do not add a bowl or pan that the notes' method does not need.",
+    )
+  })
+
   it('includes meal name, servings, ingredients, and the notes fenced as data (HON-1259)', () => {
     const result = buildStepsFromNotesPrompt(
       notesInput({ preparationNotes: '  Sear chicken first, then add vegetables.\n' }),

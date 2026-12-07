@@ -49,6 +49,13 @@ const metricReminder = `IMPORTANT: Use metric units for ALL measurements:
 - Lengths: cm (e.g., "2cm")
 Never use Fahrenheit, cups, ounces, pounds, or inches.`
 
+/**
+ * Never mix what a later step separates again. Notes that tossed four
+ * vegetables in one bowl, then split them onto two trays, gave a step that
+ * dirtied a bowl for nothing (HON-1658). Shared by both steps prompts.
+ */
+const keepApartRule = `Never mix ingredients in one step when a later step separates them again. Where ingredients go to different trays or pans, or cook for different times, divide them first and season each group where it cooks. Keep a mix that has a purpose: a marinade for one ingredient, or ingredients that stay together.`
+
 export interface PrepStepsPromptInput {
   mealName: string
   householdSize: number
@@ -124,6 +131,8 @@ Provide:
 - pitfalls: 2-3 common mistakes or pitfalls specific to this dish
 - tip: One helpful cooking tip
 
+${keepApartRule}
+
 ${metricReminder}
 
 Keep it brief and practical. Not a full recipe — just order of operations and key tips. Do not repeat ingredient quantities.${localeInstruction(locale)}${britishEnglish(locale)}${estonianVoiceForPrepSteps(locale)}${englishVoiceForPrepSteps(locale)}`
@@ -164,6 +173,7 @@ ${preparationNotes.trim()}
 
 How to use the notes:
 - Notes with a full method: the steps follow it. Keep its order, techniques, times, temperatures and equipment, and rephrase it into clear steps. Do not replace it with a generic method. Every temperature and time in the method appears in a step, with its number and unit, a stovetop or sear temperature too. Never write "high heat", "hot oven" or "until done" in place of a number the notes give.
+- One exception to keeping the method: where the notes mix ingredients and a later step separates them, divide them first and season each group where it cooks. Keep the groups, times, temperatures and the rest of the method. Do not add a bowl or pan that the notes' method does not need.
 - Notes with part of a method: follow what is there, and fill the gaps from the ingredient list.
 - Notes with no method: write the steps from the ingredient list, and use the notes as context only. A serving idea can become the last step or the tip. Do not make a step out of a note that is not a method.
 - The ingredient list wins over the notes. Where a step in the notes names an ingredient the list does not have, leave that ingredient out of the step and keep the rest of it.
@@ -174,6 +184,8 @@ Provide:
 - steps: the ordered steps. With a method in the notes, follow its number of steps, up to 12. Without one, 4-6 steps covering what to start first (longest cooking items), parallel prep, and timing tips
 - pitfalls: 2-3 common mistakes or pitfalls specific to this dish, which the steps do not already say
 - tip: One helpful cooking tip the steps do not already say
+
+${keepApartRule}
 
 ${metricReminder}
 
@@ -254,8 +266,10 @@ export function buildFullStepsRequest(input: StepsRequestInput) {
     // billed as output and count against this cap. On a deliberately hard
     // meal this reached 892 output tokens (330 reasoning) — 89% of the old
     // 1000, close enough to truncation to move. On Sonnet 5.5 an 18-ingredient meal
-    // reached 791 (HON-794).
-    maxOutputTokens: 2000,
+    // reached 791 (HON-794). With the rule that keeps apart what a later step
+    // separates, the hard Sunday roast spent all of 2000 on reasoning in 2 of
+    // 6 runs and returned nothing (HON-1658).
+    maxOutputTokens: 3000,
     maxRetries: 3,
   }
 }
@@ -288,9 +302,9 @@ export function buildStepsFromNotesRequest(input: NotesStepsRequestInput) {
       adjustmentNote,
       hasChanges,
     }),
-    // The full call's 2000 (above), plus room for a method of up to 12 steps
-    // where the full prompt asks for 6: about 1.5x the step text. A ceiling,
-    // not a target.
+    // The full call's ceiling (above). It was 1.5x the full call's 2000, for a
+    // method of up to 12 steps where the full prompt asks for 6; no notes case
+    // has come near it. A ceiling, not a target.
     maxOutputTokens: 3000,
     maxRetries: 3,
   }
