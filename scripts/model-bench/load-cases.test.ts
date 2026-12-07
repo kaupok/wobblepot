@@ -17,9 +17,11 @@ describe('the committed cases', () => {
   // more, because the report's failure-rate bound for that check shrinks only
   // with more calls (`zeroFailureBound` in `report.ts`). Raised from 16 to 20
   // for the Estonian step-word case (HON-1376). Recipe holds 12, for the
-  // dried-bean and dry-weight bean prompt rules (HON-1570).
+  // dried-bean and dry-weight bean prompt rules (HON-1570). Tips holds 11, for
+  // notes that mix what two trays separate (HON-1658).
+  const extraCases: Partial<Record<Task, number>> = { recipe: 12, tips: 11 }
   const maxCases = (task: Task) =>
-    TASK_SPECS[task].metrics.some((m) => m.safety) ? 20 : task === 'recipe' ? 12 : 10
+    TASK_SPECS[task].metrics.some((m) => m.safety) ? 20 : (extraCases[task] ?? 10)
 
   it.each(TASKS)('%s has 8 to its maximum cases, at least 3 of them Estonian', (task) => {
     const locales = cases.filter((c) => c.task === task).map((c) => c.input.locale)

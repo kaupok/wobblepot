@@ -1,0 +1,92 @@
+{
+  "kind": "notes",
+  "mealName": "Ahjuköögiviljad kikerhernestega ja tahini-jogurtikaste",
+  "servings": 3,
+  "timeMinutes": 60,
+  "components": [
+    {
+      "name": "kartul",
+      "quantityPerServing": 200.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "porgand",
+      "quantityPerServing": 100.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "peet",
+      "quantityPerServing": 100.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "sibul",
+      "quantityPerServing": 33.33,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "punane paprika",
+      "quantityPerServing": 53.33,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "küüslauk",
+      "quantityPerServing": 1.67,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "sidrun",
+      "quantityPerServing": 0.17,
+      "defaultUnit": "piece"
+    },
+    {
+      "name": "kreeka jogurt",
+      "quantityPerServing": 50.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "oliiviõli",
+      "quantityPerServing": 10.0,
+      "defaultUnit": "ml"
+    },
+    {
+      "name": "kikerherned",
+      "quantityPerServing": 80.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "tahini",
+      "quantityPerServing": 10.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "vürtsköömen",
+      "quantityPerServing": 0.67,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "suitsupaprikapulber",
+      "quantityPerServing": 0.67,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "kõrvitsaseemned",
+      "quantityPerServing": 6.67,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "sool",
+      "quantityPerServing": 1.0,
+      "defaultUnit": "g"
+    },
+    {
+      "name": "must pipar",
+      "quantityPerServing": 0.33,
+      "defaultUnit": "g"
+    }
+  ],
+  "preparationNotes": "1. Kuumuta ahi 200 °C-ni (pöördõhk, kui on) ja kata kaks plaati küpsetuspaberiga.\n2. Lõika peet umbes 2 cm tükkideks, kartul, porgand ja paprika umbes 3 cm tükkideks ja sibul sektoriteks. Minikartulid lõika lihtsalt pooleks, koorida pole vaja. Paprika pane esialgu kõrvale.\n3. Sega peet, porgand, kartul ja sibul õli, suitsupaprika, vürtsköömne ja vähese soolaga. Pane ühele plaadile peet ja porgand, teisele kartul ja sibul, hõredalt ühe kihina.\n4. Küpseta 25 minutit. Sega köögivilju, vaheta plaatide kohad, lisa paprika peediplaadile ja nõrutatud kikerherned kartuliplaadile. Küpseta veel 15–20 minutit, kuni peet ja paprika on pehmed ja kartul kuldne.\n5. Kaste: sega jogurt, tahini, sidrunimahl, riivitud küüslauk ja näpuotsaga soola. Lisa lusikahaaval vett, kuni kaste on paras.\n6. Tõsta köögiviljad taldrikule, siis kaste, kõrvitsaseemned ja pipar.",
+  "keepsAll": ["200", "25 min"],
+  "locale": "et",
+  "source": "HON-1658"
+}

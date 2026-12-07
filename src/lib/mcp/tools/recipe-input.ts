@@ -38,7 +38,7 @@ export const recipeFields = {
   servings: mealFieldsSchema.shape.servings.describe('How many servings the quantities make.'),
   kidFriendly: mealFieldsSchema.shape.kidFriendly.describe('True if children eat it happily.'),
   preparationNotes: mealFieldsSchema.shape.preparationNotes.describe(
-    'How to make it, in the user’s words.',
+    'How to make it, in the user’s words. When you write the method yourself, do not mix ingredients that later go to separate trays or pans: season each group where it cooks.',
   ),
   timeMinutes: mealFieldsSchema.shape.timeMinutes.describe('Total time to make it, in minutes.'),
   // A hint for suggestions only: where a meal is planned decides its role (HON-1608).
