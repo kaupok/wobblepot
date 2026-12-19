@@ -414,7 +414,13 @@ pnpm meal-images:reencode
 pnpm meal-images:reencode --confirm
 ```
 
-Afterwards, open a sample week's `pin.png` (for example `/meal-plans/<slug>/pin.png`) and check that it still shows the meal images.
+**3. Purge the caches at once.** Two cached reads keep the old URLs after the run, and those blobs are now deleted: `loadSampleWeek` (24 hours) and the landing demo day (1 hour), both `unstable_cache`. Until they refresh, the sample-week pages, the landing demo and `pin.png` show no meal images. A purge deletes no data; pages and reads rebuild on the next request. It covers every environment of the project, so after a staging run it empties the production caches too. The CLI asks a person to approve it:
+
+```bash
+vercel cache purge --scope honkadori --project honkadori
+```
+
+**4. Check.** Open a sample week page (`/meal-plans/<slug>`) and its `pin.png`: the image URLs end in `.jpg`, and the pin shows the meal images. Then `vercel blob list-stores --scope honkadori` shows the store's new size. The first run, on 2026-12-19, took each store from about 440 MB to 24 MB (HON-1662).
 
 `pnpm meal-images:reencode --help` lists every flag.
 
