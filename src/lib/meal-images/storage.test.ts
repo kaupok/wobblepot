@@ -10,6 +10,7 @@ vi.mock('@/lib/errors', () => ({
 }))
 
 import { del, put } from '@vercel/blob'
+import sharp from 'sharp'
 
 import { captureApiError } from '@/lib/errors'
 
@@ -26,34 +27,67 @@ describe('putMealImage', () => {
     mockPut.mockResolvedValue({ url: blobUrl } as never)
   })
 
-  it('uploads publicly under meals/{mealId} with a random suffix and returns the URL', async () => {
-    const bytes = Buffer.from('png-bytes')
+  /** A model-sized PNG with an alpha channel, as the image model returns. */
+  const drawnPng = () =>
+    sharp({
+      create: {
+        width: 1536,
+        height: 1024,
+        channels: 4,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      },
+    })
+      .composite([
+        {
+          input: { create: { width: 400, height: 300, channels: 4, background: '#c0392b' } },
+          left: 568,
+          top: 362,
+        },
+      ])
+      .png()
+      .toBuffer()
 
-    const url = await putMealImage('meal-1', bytes, 'image/png')
+  const uploaded = () => mockPut.mock.calls[0]![1] as Buffer
+
+  it('uploads publicly as meals/{mealId}.jpg with a random suffix and returns the URL', async () => {
+    const url = await putMealImage('meal-1', await drawnPng())
 
     expect(url).toBe(blobUrl)
-    expect(mockPut).toHaveBeenCalledWith('meals/meal-1.png', bytes, {
+    expect(mockPut).toHaveBeenCalledWith('meals/meal-1.jpg', expect.any(Buffer), {
       access: 'public',
       addRandomSuffix: true,
-      contentType: 'image/png',
+      contentType: 'image/jpeg',
     })
   })
 
-  it('names the file after the media type', async () => {
-    await putMealImage('meal-1', Buffer.from('x'), 'image/webp')
+  it('stores a JPEG at the drawn size, a small part of the PNG', async () => {
+    const png = await drawnPng()
 
-    expect(mockPut).toHaveBeenCalledWith('meals/meal-1.webp', expect.anything(), expect.anything())
+    await putMealImage('meal-1', png)
+
+    const meta = await sharp(uploaded()).metadata()
+    expect(meta.format).toBe('jpeg')
+    expect([meta.width, meta.height]).toEqual([1536, 1024])
+    expect(uploaded().length).toBeLessThan(png.length)
   })
 
-  it('rejects a media type it cannot name, without uploading', async () => {
-    await expect(putMealImage('meal-1', Buffer.from('x'), 'image/gif')).rejects.toThrow(
-      'Unsupported meal image media type',
-    )
+  it('flattens transparency on white, the surface the card multiplies away', async () => {
+    await putMealImage('meal-1', await drawnPng())
+
+    const { data } = await sharp(uploaded())
+      .extract({ left: 0, top: 0, width: 1, height: 1 })
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    expect([...data]).toEqual([255, 255, 255])
+  })
+
+  it('rejects bytes that are not an image, without uploading', async () => {
+    await expect(putMealImage('meal-1', Buffer.from('not an image'))).rejects.toThrow()
     expect(mockPut).not.toHaveBeenCalled()
   })
 
   it('does not pass credentials in — the SDK reads them from the environment', async () => {
-    await putMealImage('meal-1', Buffer.from('x'), 'image/png')
+    await putMealImage('meal-1', await drawnPng())
 
     const options = mockPut.mock.calls[0]?.[2]
     expect(options).not.toHaveProperty('token')

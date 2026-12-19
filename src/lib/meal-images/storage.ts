@@ -3,6 +3,11 @@ import 'server-only'
 import { del, put } from '@vercel/blob'
 
 import { captureApiError } from '@/lib/errors'
+import {
+  encodeMealImage,
+  MEAL_IMAGE_EXTENSION,
+  MEAL_IMAGE_MEDIA_TYPE,
+} from '@/lib/meal-images/encode'
 
 /**
  * Vercel Blob storage for generated meal illustrations (HON-734).
@@ -12,31 +17,21 @@ import { captureApiError } from '@/lib/errors'
  * from the environment itself. See docs/ENVIRONMENT_SETUP.md § "Vercel Blob".
  */
 
-const EXTENSIONS: Record<string, string> = {
-  'image/png': 'png',
-  'image/jpeg': 'jpg',
-  'image/webp': 'webp',
-}
-
 /**
- * Upload a meal image and return its public URL. The SDK appends a random
- * suffix, so the stored pathname is `meals/{mealId}-{suffix}.{ext}` — a
- * regenerated image never reuses the URL a CDN may still be caching.
+ * Re-encode a meal image as JPEG (`encodeMealImage`, HON-1661), upload it and
+ * return its public URL. Every write goes through here — the image route, a
+ * recipe save, and the operator batch and refit scripts — so none stores the
+ * 1.5 MB PNG the model draws. The SDK appends a random suffix, so the stored
+ * pathname is `meals/{mealId}-{suffix}.jpg` — a regenerated image never
+ * reuses the URL a CDN may still be caching.
  */
-export async function putMealImage(
-  mealId: string,
-  bytes: Buffer,
-  mediaType: string,
-): Promise<string> {
-  const extension = EXTENSIONS[mediaType]
-  if (!extension) {
-    throw new Error(`Unsupported meal image media type: ${mediaType}`)
-  }
+export async function putMealImage(mealId: string, bytes: Uint8Array): Promise<string> {
+  const jpeg = await encodeMealImage(bytes)
 
-  const blob = await put(`meals/${mealId}.${extension}`, bytes, {
+  const blob = await put(`meals/${mealId}.${MEAL_IMAGE_EXTENSION}`, jpeg, {
     access: 'public',
     addRandomSuffix: true,
-    contentType: mediaType,
+    contentType: MEAL_IMAGE_MEDIA_TYPE,
   })
 
   return blob.url

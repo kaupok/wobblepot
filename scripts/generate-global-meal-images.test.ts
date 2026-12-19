@@ -545,7 +545,7 @@ describe('runPublish', () => {
     )
 
     expect(result.published).toEqual(['irish-lamb-stew'])
-    expect(d.put).toHaveBeenCalledWith(stew.id, png, 'image/png')
+    expect(d.put).toHaveBeenCalledWith(stew.id, png)
     // Claim: only while the meal still needs an image and no live claim holds it.
     expect(updateMany).toHaveBeenNthCalledWith(1, {
       where: expect.objectContaining({ id: stew.id, householdId: null, updatedAt: UPDATED_AT }),

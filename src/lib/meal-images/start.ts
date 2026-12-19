@@ -123,7 +123,7 @@ export async function drawClaimedMealImage(
       },
     )
 
-    uploadedUrl = await putMealImage(meal.id, Buffer.from(image.bytes), image.mediaType)
+    uploadedUrl = await putMealImage(meal.id, image.bytes)
     const imageHue = await hueOf(image.bytes, meal.id, route)
 
     const attached = await attachMealImage(claim, {

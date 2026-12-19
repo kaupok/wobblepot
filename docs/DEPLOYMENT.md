@@ -306,7 +306,7 @@ pnpm meal-images:global --meal="Irish Lamb Stew"   # one meal, by id or English 
 pnpm meal-images:global --type=breakfast           # only meals suitable for one slot
 ```
 
-**2. Generate (costs money, needs `OPENAI_API_KEY`).** Draws into `.temp/global-meal-images/<timestamp>/`: one image per meal (`<slug>.png`), a `manifest.json` and a contact sheet, `index.html`. It writes nothing to the database or to Blob, so it is safe against any `DATABASE_URL` — which is only read to select the meals. Start with a small slice.
+**2. Generate (costs money, needs `OPENAI_API_KEY`).** Draws into `.temp/global-meal-images/<timestamp>/`: one image per meal (`<slug>.png`; the publish stores it as a JPEG, see [Meal image re-encode](#meal-image-re-encode)), a `manifest.json` and a contact sheet, `index.html`. It writes nothing to the database or to Blob, so it is safe against any `DATABASE_URL` — which is only read to select the meals. Start with a small slice.
 
 ```bash
 pnpm meal-images:global --confirm --limit=3
@@ -395,6 +395,28 @@ pnpm meal-images:refit --confirm
 **The landing page is not in the database.** The three illustrations in `public/landing/` were fitted by hand in HON-1024 (`fitFootprint`, then JPEG at quality 92) and moved to the box-centre anchor in HON-1031 (`fitFootprint` with the diameter whose target is the rim's current width, so the scale is 1). After a target or anchor change, refit them the same way in the PR, and re-extract their hues for `ShowcaseMealCard.tsx`: a move changes what the centre crop sees.
 
 `pnpm meal-images:refit --help` lists every flag.
+
+### Meal image re-encode
+
+`putMealImage` stores every meal image as a JPEG at quality 85, 1536 × 1024, flattened on white (`src/lib/meal-images/encode.ts`, HON-1661). The model draws a PNG of about 1.5 MB; the JPEG is 42 to 125 KB, median 89 KB. Images stored before that are PNGs, and they filled the two Blob stores to 880 MB of the Hobby plan's 1 GB. `scripts/reencode-meal-images.ts` re-encodes them from the stored file. Nothing is regenerated, and `imageHue` and the vessel estimate do not change. It reads every meal with `imageStatus = ready` and an `imageUrl` that is not a `.jpg`, and fetches each distinct image once. Running it twice is a no-op.
+
+Not WebP: the Pinterest pin (`src/app/meal-plans/[slug]/pin.png/route.tsx`) draws the stored files through `next/og`, and satori renders a WebP as blank.
+
+**1. Dry run (writes nothing).** Prints each image's size before and after, and the total it frees.
+
+```bash
+pnpm meal-images:reencode
+```
+
+**2. Write, on staging and then production.** Point the environment at the target: its `DATABASE_URL`, plus Blob credentials for the **same** environment, exactly as for a publish (above). It checks the Blob credentials and asks for the database host to be typed back (`--yes=<host>` does the same non-interactively). Then, for each image, it uploads the JPEG through `putMealImage` and moves `imageUrl` for every meal on the old URL, pinned on `imageStatus = ready` and `updatedAt`. It deletes the old blob once every meal on it has moved. A meal redrawn, claimed or edited since it was read is skipped and picked up by a rerun.
+
+```bash
+pnpm meal-images:reencode --confirm
+```
+
+Afterwards, open a sample week's `pin.png` (for example `/meal-plans/<slug>/pin.png`) and check that it still shows the meal images.
+
+`pnpm meal-images:reencode --help` lists every flag.
 
 ### Library preparation steps
 

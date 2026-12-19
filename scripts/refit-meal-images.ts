@@ -386,7 +386,7 @@ ${sections}
 export interface RunDeps extends RefitDeps {
   db: Db
   /** `putMealImage`: upload under a meal id, back the new public URL. */
-  put: (mealId: string, bytes: Buffer, mediaType: string) => Promise<string>
+  put: (mealId: string, bytes: Uint8Array) => Promise<string>
   /** `deleteMealImage`. */
   remove: (url: string) => Promise<void>
   ask: (question: string) => Promise<string>
@@ -463,7 +463,7 @@ export async function run(args: ParsedArgs, deps: RunDeps): Promise<RunResult | 
     const names = [...new Set(image.meals.map((m) => m.name))].join(', ')
     // One upload per stored image, under the first meal's id; every meal on
     // the old URL moves to it.
-    const newUrl = await deps.put(image.meals[0]!.id, Buffer.from(fitted.bytes), fitted.mediaType)
+    const newUrl = await deps.put(image.meals[0]!.id, fitted.bytes)
     let movedHere = 0
     for (const meal of image.meals) {
       // Pinned to the image and the content that were read: a meal whose image

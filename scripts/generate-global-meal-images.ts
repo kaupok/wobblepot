@@ -618,7 +618,7 @@ export function buildPublishPlan(
 
 export interface PublishDeps {
   db: Db
-  put: (mealId: string, bytes: Buffer, mediaType: string) => Promise<string>
+  put: (mealId: string, bytes: Uint8Array) => Promise<string>
   remove: (url: string) => Promise<void>
   readFile: (path: string) => Buffer
   now: () => Date
@@ -696,7 +696,7 @@ export async function runPublish(
       // Re-extracted rather than read from the manifest: the same rule as the
       // route, whatever an older run recorded.
       const imageHue = await hueOf(bytes, entry.slug, deps.log)
-      uploadedUrl = await deps.put(meal.id, bytes, entry.mediaType)
+      uploadedUrl = await deps.put(meal.id, bytes)
       const attached = await deps.db.meal.updateMany({
         where: { id: meal.id, imageClaimedAt: claimedAt, updatedAt: meal.updatedAt },
         data: {
