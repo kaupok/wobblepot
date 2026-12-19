@@ -83,6 +83,12 @@ vi.mock('@/lib/meal-images/colour', () => ({
   extractHue: vi.fn(),
 }))
 
+// Same reason: the stored encoding has its own test in `storage.test.ts`.
+vi.mock('@/lib/meal-images/encode', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/meal-images/encode')>()),
+  encodeMealImage: vi.fn(async (bytes: Uint8Array) => Buffer.from(bytes)),
+}))
+
 import { del, put } from '@vercel/blob'
 import { APICallError, generateImage, generateObject, RetryError } from 'ai'
 
@@ -298,7 +304,7 @@ describe('POST /api/meals/[id]/image', () => {
       expect.any(Date),
     )
     expect(mockGenerateImage).toHaveBeenCalledTimes(1)
-    expect(mockPut).toHaveBeenCalledWith('meals/meal-1.png', expect.any(Buffer), expect.anything())
+    expect(mockPut).toHaveBeenCalledWith('meals/meal-1.jpg', expect.any(Buffer), expect.anything())
     expect(mockExtractHue).toHaveBeenCalledWith(new Uint8Array([1, 2, 3]))
     expect(mockAttach).toHaveBeenCalledWith(expect.objectContaining({ mealId: 'meal-1' }), {
       url: BLOB_URL,

@@ -186,7 +186,7 @@ describe('HON-1024: meal footprint backfill', () => {
     })
 
     expect(put).toHaveBeenCalledTimes(1)
-    expect(put).toHaveBeenCalledWith('a', expect.any(Buffer), 'image/png')
+    expect(put).toHaveBeenCalledWith('a', expect.any(Uint8Array))
     // Two moves, and the estimate for `c`, which stays as it is.
     expect(updateMany).toHaveBeenCalledTimes(3)
     expect(updateMany).toHaveBeenCalledWith({

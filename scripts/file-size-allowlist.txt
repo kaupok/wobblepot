@@ -18,8 +18,8 @@
 5455 scripts/check-lockfile-pins.ts
 5682 scripts/check-migrations-immutable.test.ts
 5255 scripts/e2e-local.sh
-7329 scripts/generate-global-meal-images.test.ts
-9035 scripts/generate-global-meal-images.ts
+7327 scripts/generate-global-meal-images.test.ts
+9028 scripts/generate-global-meal-images.ts
 8062 scripts/model-bench/report.test.ts
 11442 scripts/model-bench/report.ts
 10033 scripts/model-bench/run.test.ts
@@ -34,7 +34,7 @@
 44891 scripts/orchestrator.sh
 14995 scripts/orchestrator.watch.test.ts
 9524 scripts/pr-review.sh
-5623 scripts/refit-meal-images.ts
+5612 scripts/refit-meal-images.ts
 5352 scripts/spike-meal-colour.ts
 12758 scripts/spike-meal-images.ts
 6328 scripts/test-ai-selection.ts
