@@ -128,6 +128,19 @@ describe('run', () => {
     expect(put).toHaveBeenCalledExactlyOnceWith('b', expect.any(Uint8Array))
   })
 
+  it('goes on after a failed upload, and deletes a JPEG no meal moved to after a failed write', async () => {
+    const { d, put, updateMany, remove, lines } = deps([meal('a'), meal('b'), meal('c')])
+    put.mockRejectedValueOnce(new Error('Blob 503'))
+    updateMany.mockRejectedValueOnce(new Error('connection reset'))
+
+    const result = await run(parseArgs(['--confirm', '--yes=db.example']), d)
+
+    expect(result).toEqual({ moved: 1, stale: 0, failed: 2, freedBytes: 940 })
+    // `a` never uploaded; `b` uploaded but never moved, so its JPEG goes and its PNG stays.
+    expect(remove.mock.calls).toEqual([['https://blob/b-new.jpg'], ['https://blob/c.png']])
+    expect(lines.join('\n')).toContain('Meal a: could not be written: Blob 503')
+  })
+
   it('writes nothing when the host typed back does not match', async () => {
     const { d, put } = deps([meal('a')], { ask: vi.fn(async () => 'other.example') })
 

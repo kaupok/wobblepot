@@ -127,7 +127,7 @@ export interface RunResult {
   moved: number
   /** Meals that changed between the read and the write, left on the old image. */
   stale: number
-  /** Images that could not be fetched or encoded, left as they are. */
+  /** Images that could not be fetched, encoded, uploaded or moved; a rerun picks them up. */
   failed: number
   /** Bytes of the old images deleted from Blob, less the JPEGs that replaced them. */
   freedBytes: number
@@ -187,28 +187,40 @@ export async function run(args: ParsedArgs, deps: RunDeps): Promise<RunResult | 
     if (!args.confirm) continue
 
     // One upload per stored image, under the first meal's id; every meal on
-    // the old URL moves to it.
-    const newUrl = await deps.put(image.meals[0]!.id, bytes)
+    // the old URL moves to it. A failed upload or write ends this image only:
+    // across ~290 uploads one network error is likely, and a rerun picks the
+    // image up again because its meals still point at the PNG.
+    let newUrl: string | null = null
     let movedHere = 0
-    for (const meal of image.meals) {
-      // Pinned to the image, the status and the content that were read: a
-      // meal redrawn, claimed or edited since is left alone. `updatedAt` is
-      // written back unchanged so Prisma's `@updatedAt` does not move it (the
-      // prep-tips cache guards on it, HON-683).
-      const { count } = await deps.db.meal.updateMany({
-        where: {
-          id: meal.id,
-          imageUrl: image.url,
-          imageStatus: 'ready',
-          updatedAt: meal.updatedAt,
-        },
-        data: { imageUrl: newUrl, updatedAt: meal.updatedAt },
-      })
-      if (count === 1) movedHere++
-      else {
-        result.stale++
-        log(`  ${meal.name}: changed since it was read, skipped — rerun to pick it up`)
+    try {
+      newUrl = await deps.put(image.meals[0]!.id, bytes)
+      for (const meal of image.meals) {
+        // Pinned to the image, the status and the content that were read: a
+        // meal redrawn, claimed or edited since is left alone. `updatedAt` is
+        // written back unchanged so Prisma's `@updatedAt` does not move it (the
+        // prep-tips cache guards on it, HON-683).
+        const { count } = await deps.db.meal.updateMany({
+          where: {
+            id: meal.id,
+            imageUrl: image.url,
+            imageStatus: 'ready',
+            updatedAt: meal.updatedAt,
+          },
+          data: { imageUrl: newUrl, updatedAt: meal.updatedAt },
+        })
+        if (count === 1) movedHere++
+        else {
+          result.stale++
+          log(`  ${meal.name}: changed since it was read, skipped — rerun to pick it up`)
+        }
       }
+    } catch (error) {
+      result.failed++
+      result.moved += movedHere
+      log(`  ${names}: could not be written: ${messageOf(error)} — rerun to pick it up`)
+      // Both blobs stay while a meal points at each; an upload nothing uses goes.
+      if (newUrl && movedHere === 0) await discard(newUrl, 'unused JPEG, harmless orphan')
+      continue
     }
     result.moved += movedHere
     if (movedHere === 0) {
@@ -224,8 +236,8 @@ export async function run(args: ParsedArgs, deps: RunDeps): Promise<RunResult | 
   }
 
   log(
-    `\n${images.length - result.failed} image(s): ${mb(before)} → ${mb(after)}, ` +
-      `${mb(before - after)} to free. ${result.failed} could not be read.`,
+    `\n${images.length} image(s): ${mb(before)} → ${mb(after)} for those read, ` +
+      `${mb(before - after)} to free. ${result.failed} could not be read or written.`,
   )
   if (!args.confirm) {
     log('Dry run — nothing was written. Pass --confirm to re-encode.')
