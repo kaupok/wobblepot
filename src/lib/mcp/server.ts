@@ -118,6 +118,12 @@ export function mcpServerInfo(origin: string): Implementation {
  */
 export function buildMcpServer(ctx: McpCallerContext, origin: string): McpServer {
   const server = new McpServer(mcpServerInfo(origin), {
+    // The tool list is fixed and a stateless server sends no notifications.
+    // The SDK's default `listChanged: true` makes a 2026-era client open a
+    // `subscriptions/listen` stream that the SDK keeps open with keepalives,
+    // so each one ran until Vercel's `maxDuration` killed it (HON-1659).
+    // With `false`, the server honours no subscription and ends the stream.
+    capabilities: { tools: { listChanged: false } },
     instructions: `${MCP_SERVER_DESCRIPTION} These tools read its meal plan, shopping list, pantry and meals, and its rules and servings (get_household), check a draft week (check_plan), update its shopping list, pantry, meal plan and household notes, and add, change and delete recipes. The update tools work only when the user allowed this assistant to make changes.`,
   })
 
