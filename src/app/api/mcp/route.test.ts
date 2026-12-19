@@ -286,6 +286,43 @@ describe('/api/mcp', () => {
       expect(body.result!.tools).toHaveLength(READ_TOOL_NAMES.length + WRITE_TOOL_NAMES.length)
     })
 
+    it('ends a subscriptions/listen stream at once, so the request does not run until the platform kills it', async () => {
+      const response = await POST(
+        mcpRequest(
+          'subscriptions/listen',
+          { notifications: { toolsListChanged: true } },
+          as('user-a'),
+        ),
+      )
+      expect(response.status).toBe(200)
+
+      // The stream must end on its own. Held open, it keeps a Vercel function
+      // alive until `maxDuration` and the client opens the next one (HON-1659).
+      const ended = await Promise.race([
+        response.text().then((text) => ({ text })),
+        new Promise<'still open'>((resolve) => setTimeout(() => resolve('still open'), 1000)),
+      ])
+      expect(ended).not.toBe('still open')
+      const frames = (ended as { text: string }).text
+        .split('\n')
+        .filter((line) => line.startsWith('data:'))
+        .map((line) => JSON.parse(line.slice('data:'.length)))
+      expect(frames[0]).toMatchObject({
+        method: 'notifications/subscriptions/acknowledged',
+        params: { notifications: {} },
+      })
+      expect(frames[1]).toMatchObject({ result: { resultType: 'complete' } })
+    })
+
+    it('tells a client the tool list never changes, so it opens no listen stream', async () => {
+      const response = await POST(mcpRequest('server/discover', {}, as('user-a')))
+      const body = await readMcpBody<{ capabilities: { tools?: { listChanged?: boolean } } }>(
+        response,
+      )
+
+      expect(body.result!.capabilities.tools).toEqual({ listChanged: false })
+    })
+
     it('sends the app icon, website and description in the initialize handshake', async () => {
       const response = await POST(
         legacyMcpRequest(
