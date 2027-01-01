@@ -89,12 +89,13 @@ definitions. Summary for deployment decisions:
    the PR check red; it does not block the merge until HON-584 makes the check
    required.
 2. **Staging-smoke** (`.github/workflows/staging-smoke.yml`) — runs after the
-   staging DB-migration workflow succeeds on `main`, every six hours on a
-   schedule, and on manual dispatch. Executes `@smoke`-tagged
-   specs against `https://wobblepot.dev`. **Failure blocks production
-   promotion**: the production deploy workflow below ships only a commit with
-   a green staging-smoke run on `main`, and fails before any migration
-   otherwise.
+   staging DB-migration workflow succeeds on `main`, and on manual dispatch.
+   Executes `@smoke`-tagged specs against `https://wobblepot.dev`. **Failure
+   blocks production promotion**: the production deploy workflow below ships
+   only a commit with a green staging-smoke run on `main`, and fails before
+   any migration otherwise. It has no schedule: the 6-hourly probe was removed
+   on 2027-01-01 to stop waking staging, so nothing tests staging while `main`
+   does not move. Run `gh workflow run staging-smoke.yml` for a probe.
 
 The `@ai` specs are in no tier: they call Claude for real, so no tier and no
 deploy step runs them, and they never run against a mock. A developer runs them
@@ -131,7 +132,7 @@ A human starts each production deploy. One workflow, `deploy-production.yml`, th
    - Leave `confirm_destructive` off. Set it only for a run that `destructive-check` held, after you read the list it printed and decided the statements are safe. Dispatch again with the held commit pinned, `gh workflow run deploy-production.yml -f sha=<held sha> -f confirm_destructive=true` (the error line prints this command). A re-run keeps the old inputs, and without `sha` the pick can choose a newer commit whose list nobody read, so the job refuses `confirm_destructive` with an empty `sha`. The statements are safe when the code that read the dropped or renamed data is already live without it, or the `UPDATE` / `DELETE` touches only rows you mean to change. A code rollback cannot undo these statements; recovery is Neon point-in-time restore ([`RUNBOOKS/database-recovery.md`](./RUNBOOKS/database-recovery.md))
    - The run has four jobs, each waiting for the one before:
      - `pick` resolves the commit (`scripts/pick-production-sha.ts`). It fails when the commit has no `success` run of `staging-smoke.yml` that the staging migrations workflow triggered. A `skipped` run (the staging migrations failed), a `failure`, and a scheduled or dispatched run do not count: only the migration-triggered run proves the commit also migrated on staging. The pick reads the commit from the smoke run's name (`Staging smoke <sha>`), because the run's own `head_sha` is `main` HEAD when it started. It also requires the run's `Staging served the named commit` step to have succeeded: smoke accepts staging serving a newer commit, and such a run tested that newer commit, not the named one. The job log and the run summary name the commit and its smoke run
-       - **A cancelled smoke run.** The `staging-smoke` concurrency group keeps one run in progress and one pending, and a third arrival (a push or the 6-hourly schedule) cancels the pending run. That commit then has no green run: an empty `sha` ships an older green commit, and `sha=<that commit>` fails with `cancelled (<run url>)`. Find the run with `gh run list --workflow "Staging smoke" --status cancelled`
+       - **A cancelled smoke run.** The `staging-smoke` concurrency group keeps one run in progress and one pending, and a third arrival (a push or a manual dispatch) cancels the pending run. That commit then has no green run: an empty `sha` ships an older green commit, and `sha=<that commit>` fails with `cancelled (<run url>)`. Find the run with `gh run list --workflow "Staging smoke" --status cancelled`
        - Re-run it with `gh run rerun <run id>` only while staging serves that exact commit (`curl -s https://wobblepot.dev/api/status | jq -r .commitSha`). The rerun keeps the `workflow_run` event and the run name, so the pick accepts its `success`. But it polls live staging again: when staging serves a newer commit, the `Staging served the named commit` step is skipped and the pick rejects the rerun
        - Otherwise ship a newer commit, which gets its own smoke run. When that commit's staging migration failed, its run is `skipped` and a rerun cannot help: fix forward with a new migration (see [`GIT_WORKFLOW.md`](./GIT_WORKFLOW.md) → Migration Immutability)
      - `destructive-check` holds destructive migrations (HON-1512). It lists the migrations the picked commit adds over the live one, which is the commit of the `ACTIVE` Production deployment record, and runs the PR check's patterns on them. On a match it prints the list, writes it to the run summary, and fails, so `migrate` never starts. With no `ACTIVE` record it checks every migration, so the run holds on old migrations too; read the list and confirm once
